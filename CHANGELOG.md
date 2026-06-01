@@ -5,6 +5,44 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.2.0] - 2026-06-02
+
+### Added
+
+- **Execution Layer (E)** — Full TypeScript implementation
+  - ActionExecutor: register handlers, execute actions, rollback failed actions
+  - Default handlers: memory_query, consciousness_trigger, metacognitive_reflect
+  - Types: ExecutionContext, ActionResult, ExecutionStatus
+
+- **Verification Layer (V)** — Full TypeScript implementation
+  - OutputValidator: quality scoring, confidence calibration tracking
+  - QualityAssessor: completeness, coherence, relevance metrics
+  - ConsistencyChecker: contradiction detection across outputs
+
+- **Governance Layer (G)** — Full TypeScript implementation
+  - SafetyBoundary: rule-based guard (max length, blocked patterns, min score)
+  - PermissionController: allowlist/denylist for actions
+  - AuditLogger: timestamped audit trail, status filtering
+  - Guardrails orchestrator: boundary → permission → audit pipeline
+
+- **ConsciousAgent Integration**
+  - New public fields: executor, validator, guardrails
+  - New act() method: validate → guard → execute
+  - 100% backward compatible
+
+### ETCLOVG Coverage
+
+```
+claw-cog v5.2.0  E    T    C    L    O    V    G
+─────────────────────────────────────────────────
+                 ✅   ✅   ✅   ⚠️   ✅   ✅   ✅
+```
+
+### Tests
+
+- 46 new tests (12 execution + 16 verification + 18 governance)
+- Total: 59 tests (4 files), zero regressions
+
 ## [3.1.0] - 2026-05-24
 
 ### Added - Execution Layer (Action Execution)
