@@ -1,0 +1,1 @@
+/** claw-cog exceptions */ export class CogException extends Error { constructor(msg: string, public code: string) { super(msg); } } export class ConfidenceTooLowError extends CogException { constructor(conf: number, threshold: number) { super(`Confidence ${conf} < ${threshold}`, "LOW_CONFIDENCE"); } }

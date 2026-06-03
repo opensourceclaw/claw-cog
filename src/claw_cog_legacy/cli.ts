@@ -1,0 +1,1 @@
+/** claw-cog legacy cli */ export const legacyCLI = () => console.log("claw-cog legacy");

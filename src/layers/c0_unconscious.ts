@@ -1,0 +1,1 @@
+/** claw-cog layers C0 unconscious */ export class C0UnconsciousLayer { process(input: unknown): { output: unknown; awareness: "C0" } { return { output: `processed: ${String(input).slice(0, 50)}`, awareness: "C0" }; } }

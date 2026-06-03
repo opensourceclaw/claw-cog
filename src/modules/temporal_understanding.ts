@@ -1,0 +1,1 @@
+/** claw-cog modules temporal understanding */ export class TemporalUnderstanding { understand(text: string): { hasTimeRef: boolean; refs: string[] } { const patterns = [/yesterday/i, /tomorrow/i, /today/i, /\d+\s*(hour|day|week|month)/i]; const refs = patterns.filter((p) => p.test(text)).map((p) => p.source); return { hasTimeRef: refs.length > 0, refs }; } }

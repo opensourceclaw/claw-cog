@@ -1,0 +1,1 @@
+/** claw-cog predictive processing */ export class PredictiveProcessor { private model: Record<string, number> = {}; predict(input: string): number { const hash = input.split("").reduce((s, c) => s + c.charCodeAt(0), 0) % 100 / 100; return this.model[input] ?? hash; } learn(input: string, actual: number): void { this.model[input] = actual; } }

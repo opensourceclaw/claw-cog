@@ -1,0 +1,1 @@
+/** claw-cog modules temporal perception */ export class TemporalPerception { perceive(): { now: string; timeOfDay: string } { const h = new Date().getHours(); return { now: new Date().toISOString(), timeOfDay: h < 6 ? "night" : h < 12 ? "morning" : h < 18 ? "afternoon" : "evening" }; } }
