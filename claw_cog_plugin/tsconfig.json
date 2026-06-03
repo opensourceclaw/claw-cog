@@ -6,7 +6,7 @@
       "ES2022"
     ],
     "outDir": "./dist",
-    "rootDir": "..",
+    "rootDir": ".",
     "declaration": true,
     "strict": true,
     "esModuleInterop": true,
@@ -16,11 +16,12 @@
     "moduleResolution": "node"
   },
   "include": [
-    "src/**/*.ts",
-    "../src/**/*.ts"
+    "*.ts",
+    "src/**/*.ts"
   ],
   "exclude": [
     "node_modules",
-    "dist"
+    "dist",
+    "tsup.config.ts"
   ]
 }

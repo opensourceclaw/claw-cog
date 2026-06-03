@@ -1,11 +1,11 @@
 {
   "name": "@opensourceclaw/openclaw-claw-cog",
-  "version": "1.5.0",
+  "version": "5.2.0",
   "description": "Claw Cog Consciousness System - GNWT-based OpenClaw Plugin with meta-d' monitoring",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "scripts": {
-    "build": "tsc",
+    "build": "tsc && cp openclaw.plugin.json dist/",
     "test": "node test/test_bridge.js",
     "typecheck": "tsc --noEmit"
   },

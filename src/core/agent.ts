@@ -14,6 +14,12 @@ import type {
   ConsciousnessState, MetaDReport, TemporalState,
   ClawMemBridge,
 } from "../types";
+import { ActionExecutor } from "../execution";
+import { createMemoryQueryHandler, createConsciousnessTriggerHandler, createMetacognitiveReflectHandler } from "../execution/handlers";
+import { OutputValidator } from "../verification";
+import { Guardrails } from "../governance";
+import type { GuardrailResult } from "../governance/guardrails";
+import type { ActionResult } from "../execution/types";
 
 export interface AgentConfig {
   gnwtEnabled?: boolean;
@@ -32,6 +38,9 @@ export class ConsciousAgent {
   private c0: C0Layer;
   private c1: C1Layer;
   private c2: C2Layer;
+  readonly executor: ActionExecutor;
+  readonly validator: OutputValidator;
+  readonly guardrails: Guardrails;
 
   // Tracking
   private _confidenceHistory: number[] = [];
@@ -45,6 +54,14 @@ export class ConsciousAgent {
     this.c1 = new C1Layer();
     this.c2 = new C2Layer();
     this._memBridge = memBridge ?? null;
+    this.executor = new ActionExecutor();
+    this.validator = new OutputValidator();
+    this.guardrails = new Guardrails();
+
+    const deps = { memBridge: memBridge ?? undefined, c0: this.c0, c1: this.c1, c2: this.c2 };
+    this.executor.register("memory_query", createMemoryQueryHandler(deps));
+    this.executor.register("consciousness_trigger", createConsciousnessTriggerHandler(deps));
+    this.executor.register("metacognitive_reflect", createMetacognitiveReflectHandler(deps));
   }
 
   /** Full consciousness pipeline: C0 → C1 → C2. */
@@ -107,6 +124,15 @@ export class ConsciousAgent {
       temporalAwareness: awareness,
       dayProgress: Math.round(dayProgress * 100) / 100,
     };
+  }
+
+  /** v5.2.0 — Full pipeline: validate → guard → execute. */
+  act(output: unknown, action: string): { guardrail: GuardrailResult; execution: ActionResult | null } {
+    const validation = this.validator.validate(output, 0.8);
+    const guardrail = this.guardrails.check(output, action);
+    if (!guardrail.safe || !validation.valid) return { guardrail, execution: null };
+    const execution = this.executor.execute(action, { output });
+    return { guardrail, execution };
   }
 
   get state(): ConsciousnessState {

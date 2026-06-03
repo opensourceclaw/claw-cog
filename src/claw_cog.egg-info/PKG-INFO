@@ -1,6 +1,6 @@
 Metadata-Version: 2.4
 Name: claw-cog
-Version: 4.1.1
+Version: 4.1.2
 Summary: AI Consciousness Component for Project Neo - Based on Global Workspace Theory and C0-C1-C2 Framework
 Author: Peter Cheng
 License: Apache-2.0
@@ -40,7 +40,7 @@ Dynamic: license-file
 
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-brightgreen.svg)](https://www.python.org/)
-[![Version](https://img.shields.io/badge/Version-3.1.0-blue.svg)](https://github.com/opensourceclaw/claw-cog)
+[![Version](https://img.shields.io/badge/Version-5.2.0-blue.svg)](https://github.com/opensourceclaw/claw-cog)
 
 **AI Consciousness Component for AI Agent**
 

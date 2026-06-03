@@ -508,18 +508,60 @@ class ConsciousAgent:
         return result
 
     def _apply_c2_adjustment(self, c1_result: C1Result, c2_result: C2Result) -> C1Result:
-        """Apply C2 adjustment to C1 result."""
-        # TODO: Implement actual adjustment logic
-        # v1.0.0: Basic adjustment
+        """Apply C2 metacognitive adjustment to C1 result.
+
+        Supports multiple adjustment types:
+        - confidence: Adjust confidence based on metacognitive assessment
+        - threshold: Adjust decision threshold
+        - rerank: Re-rank outputs based on C2 evaluation
+        - filter: Remove low-quality outputs
+        - enrich: Add metacognitive annotations
+        """
+        output = c1_result.output
+        confidence = c1_result.confidence
+        metadata = dict(c1_result.metadata or {})
+        metadata["c2_adjustment"] = c2_result.adjustment_type
+
         if c2_result.adjustment_type == "confidence":
-            # Increase confidence threshold
-            return C1Result(
-                output=c1_result.output,
-                confidence=min(c1_result.confidence * 1.1, 1.0),
-                broadcast_time_ms=c1_result.broadcast_time_ms,
-                metadata=c1_result.metadata,
-            )
-        return c1_result
+            # C2 boosts or dampens confidence based on metacognitive assessment
+            adjustment = getattr(c2_result, "confidence_delta", 0.1)
+            confidence = min(max(confidence + adjustment, 0.0), 1.0)
+
+        elif c2_result.adjustment_type == "threshold":
+            # C2 adjusts the decision threshold (stored in metadata)
+            new_threshold = getattr(c2_result, "new_threshold", 0.5)
+            metadata["c2_threshold"] = new_threshold
+            # Confidence unchanged; threshold affects downstream gating
+
+        elif c2_result.adjustment_type == "rerank":
+            # C2 provides alternative ordering of outputs
+            reranked = getattr(c2_result, "reranked_outputs", None)
+            if reranked is not None:
+                metadata["c2_reranked"] = True
+                metadata["c2_original_order"] = str(output)[:200]
+                output = str(reranked)
+
+        elif c2_result.adjustment_type == "filter":
+            # C2 removes outputs that don't meet metacognitive standards
+            min_confidence = getattr(c2_result, "min_confidence", 0.3)
+            if confidence < min_confidence:
+                confidence = 0.0
+                metadata["c2_filtered"] = True
+                metadata["c2_filter_reason"] = getattr(
+                    c2_result, "filter_reason", "Below metacognitive threshold"
+                )
+
+        elif c2_result.adjustment_type == "enrich":
+            # C2 adds metacognitive annotations without changing core output
+            annotations = getattr(c2_result, "annotations", {})
+            metadata["c2_annotations"] = annotations
+
+        return C1Result(
+            output=output,
+            confidence=confidence,
+            broadcast_time_ms=c1_result.broadcast_time_ms,
+            metadata=metadata,
+        )
 
     def _determine_level(self, c1_result: C1Result) -> ConsciousnessLevel:
         """Determine consciousness level of result."""
