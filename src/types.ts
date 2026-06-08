@@ -1,2 +1,10 @@
 /** claw-cog core types */
-export type ConsciousnessLevel = "C0" | "C1" | "C2"; export interface CogMessage { role: string; content: string; timestamp: string; } export interface CogSession { id: string; startTime: string; level: ConsciousnessLevel; messages: CogMessage[]; }
+export type ConsciousnessLevel = "C0" | "C1" | "C2";
+export interface CogMessage { role: string; content: string; timestamp: string; }
+export interface CogSession { id: string; startTime: string; level: ConsciousnessLevel; messages: CogMessage[]; }
+
+export type GovernanceDecision = { allowed: boolean; reason: string; risk: "low" | "medium" | "high"; layer: number; };
+export type ClawMemBridge = { search: (query: string, limit: number) => Array<Record<string, unknown>>; };
+export type ConsciousnessState = { gnwtEnabled: boolean; metaDEnabled: boolean; temporalEnabled: boolean; confidenceThreshold: number; currentLayer: number; };
+export type MetaDReport = { metaDPrime: number; meanConfidence: number; confidenceVariance: number; type1Accuracy: number; calibrationScore: number; };
+export type TemporalState = { sessionStart: number; sessionElapsedMs: number; temporalAwareness: string; dayProgress: number; };

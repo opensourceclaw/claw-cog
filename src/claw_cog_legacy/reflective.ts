@@ -1,1 +1,1 @@
-/** claw-cog legacy reflective */ export { Reflective } from "../../legacy/index";
+/** claw-cog legacy reflective */ export { Reflective } from "../legacy/index";

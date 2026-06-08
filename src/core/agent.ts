@@ -99,8 +99,8 @@ export class ConsciousAgent {
     const result = computeMetaDPrime(this._confidenceHistory, this._correctnessHistory);
     return {
       metaDPrime: result.metaDPrime,
-      meanConfidence: result.meanConfCorrect,
-      confidenceVariance: result.stdPooled ** 2,
+      meanConfidence: result.meanConfCorrect ?? 0,
+      confidenceVariance: (result.stdPooled ?? 0) ** 2,
       type1Accuracy: result.type1Accuracy,
       calibrationScore: result.efficiency,
     };
@@ -128,7 +128,7 @@ export class ConsciousAgent {
 
   /** v5.2.0 — Full pipeline: validate → guard → execute. */
   act(output: unknown, action: string): { guardrail: GuardrailResult; execution: ActionResult | null } {
-    const validation = this.validator.validate(output, 0.8);
+    const validation = this.validator.validate({ confidence: 0.8, output: typeof output === "string" ? output : JSON.stringify(output) });
     const guardrail = this.guardrails.check(output, action);
     if (!guardrail.safe || !validation.valid) return { guardrail, execution: null };
     const execution = this.executor.execute(action, { output });

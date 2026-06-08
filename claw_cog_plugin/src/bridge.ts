@@ -4,7 +4,7 @@
  * Wraps ConsciousAgent from TS core for OpenClaw plugin use.
  */
 
-import { ConsciousAgent } from "../../../dist/core/agent";
+import { ConsciousAgent } from "../../dist/core/agent";
 
 export interface ClawCogConfig {
   workspaceDir?: string;
