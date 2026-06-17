@@ -1,1 +1,0 @@
-/** claw-cog legacy self_awareness */ export { SelfAwareness } from "../legacy/index";

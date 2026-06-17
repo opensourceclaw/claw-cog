@@ -1,1 +1,0 @@
-/** claw-cog modules volition intention buffer */ export class IntentionBuffer { private intentions: string[] = []; push(intent: string): void { this.intentions.push(intent); if (this.intentions.length > 20) this.intentions.shift(); } pop(): string | undefined { return this.intentions.shift(); } peek(): string | undefined { return this.intentions[0]; } }

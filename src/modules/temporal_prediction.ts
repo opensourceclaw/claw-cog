@@ -1,1 +1,0 @@
-/** claw-cog modules temporal prediction */ export class TemporalPrediction { predict(history: number[]): number | null { if (history.length < 2) return null; const last = history[history.length - 1]; const prev = history[history.length - 2]; return last + (last - prev); } }
