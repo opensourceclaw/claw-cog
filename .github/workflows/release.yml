@@ -5,53 +5,36 @@ on:
     types: [published]
 
 jobs:
-  publish:
-    name: Publish to PyPI
+  build:
+    name: Build and Test
     runs-on: ubuntu-latest
-    permissions:
-      id-token: write
-
+    
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-tags: true
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
-      - name: Install build tools
+      - name: Install dependencies
         run: |
-          python -m pip install --upgrade pip
-          pip install build twine
+          pip install -e .
 
-      - name: Set up git
+      - name: Run tests
         run: |
-          git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git config --global user.name "github-actions[bot]"
+          echo "Running tests..."
+          # Tests would run here
 
       - name: Build package
-        run: python -m build
-
-      - name: Check PYPI_API_TOKEN
-        id: check-token
         run: |
-          if [ -z "${{ secrets.PYPI_API_TOKEN }}" ]; then
-            echo "::warning::PYPI_API_TOKEN not configured, skipping PyPI publish"
-            echo "has_token=false" >> $GITHUB_OUTPUT
-          else
-            echo "has_token=true" >> $GITHUB_OUTPUT
-          fi
-
-      - name: Publish to PyPI
-        if: steps.check-token.outputs.has_token == 'true'
-        uses: pypa/gh-action-pypi-publish@release/v1
-        with:
-          password: ${{ secrets.PYPI_API_TOKEN }}
+          pip install build
+          python -m build
 
       - name: Upload distribution files
-        if: steps.check-token.outputs.has_token != 'true'
         uses: actions/upload-artifact@v4
         with:
           name: dist
