@@ -6,32 +6,22 @@ on:
 
 jobs:
   build:
-    name: Build and Test
+    name: Build Package
     runs-on: ubuntu-latest
     
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-tags: true
-          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
-      - name: Install dependencies
-        run: |
-          pip install -e .
-
-      - name: Run tests
-        run: |
-          echo "Running tests..."
-          # Tests would run here
-
       - name: Build package
         run: |
-          pip install build
+          pip install build setuptools wheel
           python -m build
 
       - name: Upload distribution files
