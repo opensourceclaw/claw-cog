@@ -5,6 +5,25 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.3.0] - 2026-07-06
+
+### Added
+
+- **Test Coverage Improvements**
+  - Added comprehensive tests for verification module (Calibrator, Metrics, Orchestrator)
+  - Added comprehensive tests for execution module (ContextManager, ResultCollector, Rollback)
+  - Added comprehensive tests for governance module (PolicyEnforcer, InputFilter, OutputFilter)
+  - Test count increased from 74 to 154
+
+- **Coverage Results**
+  - Statements: 80.19% (from ~58%)
+  - Branches: 72.75% (from ~51%)
+  - Functions: 70.7% (from ~43%)
+  - Lines: 85.52% (from ~59%)
+
+- **Dev Dependencies**
+  - Added @vitest/coverage-v8 for coverage reporting
+
 ## [5.2.0] - 2026-06-02
 
 ### Added
