@@ -5,24 +5,31 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [5.8.0] - 2026-07-06
+## [5.4.0] - 2026-07-06
 
 ### Added
 
-- **Test Coverage Improvements**
-  - Added comprehensive tests for verification module (Calibrator, Metrics, Orchestrator)
-  - Added comprehensive tests for execution module (ContextManager, ResultCollector, Rollback)
-  - Added comprehensive tests for governance module (PolicyEnforcer, InputFilter, OutputFilter)
-  - Test count increased from 74 to 154
+- **Task Type Detection Module** (`src/modules/task-type/`)
+  - TaskTypeDetector: Detect task types from input text
+  - TaskContextAdapter: Adapt context based on task type
+  - Support for 10 task types: code_generation, code_review, analysis, planning, debugging, documentation, question, bug_fix, refactoring, test_write
+  - Keyword matching + pattern recognition for detection
+  - Confidence scoring for detection results
+  - Context enrichment with relevant memories
+  - Recommended actions for each task type
 
-- **Coverage Results**
-  - Statements: 80.19% (from ~58%)
-  - Branches: 72.75% (from ~51%)
-  - Functions: 70.7% (from ~43%)
-  - Lines: 85.52% (from ~59%)
+- **New Files**
+  - `src/modules/task-type/types.ts` - Type definitions
+  - `src/modules/task-type/patterns.ts` - Task type patterns
+  - `src/modules/task-type/detector.ts` - TaskTypeDetector implementation
+  - `src/modules/task-type/adapter.ts` - TaskContextAdapter implementation
+  - `src/modules/task-type/index.ts` - Module exports
+  - `tests/task-type.test.ts` - Unit tests
 
-- **Dev Dependencies**
-  - Added @vitest/coverage-v8 for coverage reporting
+### Test Coverage
+
+- Test count: 177 tests (from 154)
+- Coverage: 81.21% statements, 70.94% branches, 71.27% functions, 86.2% lines
 
 ## [5.3.0] - 2026-07-06
 

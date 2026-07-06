@@ -1,6 +1,6 @@
 {
   "name": "claw-cog",
-  "version": "5.8.0",
+  "version": "5.4.0",
   "description": "GNWT-based Consciousness Layer for AI agents (TypeScript)",
   "main": "dist/index.js",
   "scripts": {
