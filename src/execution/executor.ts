@@ -1,5 +1,7 @@
 // claw-cog v5.2.0 — Execution executor
 
+import { ExecutionError, InputValidationError } from "../exceptions";
+
 export interface ActionContext {
   actionId: string;
   actionType: string;
@@ -32,6 +34,12 @@ export class ActionExecutor {
   register(name: string, handler: ActionHandler): void;
   register(name: string, handler: ActionHandler, rollback?: RollbackHandler): void;
   register(name: string, handler: ActionHandler, rollback?: RollbackHandler): void {
+    if (!name || name.trim() === "") {
+      throw new InputValidationError("Action name cannot be empty", "name", name);
+    }
+    if (typeof handler !== "function") {
+      throw new InputValidationError("Handler must be a function", "handler", typeof handler);
+    }
     this.handlers.set(name, handler);
     if (rollback) {
       this.onRollback = rollback;
@@ -47,6 +55,16 @@ export class ActionExecutor {
     params: Record<string, unknown> = {}
   ): ActionResult {
     const actionId = crypto.randomUUID();
+
+    // Input validation
+    if (!action || typeof action !== "string") {
+      throw new InputValidationError("Action name must be a non-empty string", "action", action);
+    }
+
+    if (params !== null && typeof params !== "object") {
+      throw new InputValidationError("Params must be an object", "params", typeof params);
+    }
+
     const handler = this.handlers.get(action) ?? this.handlers.get("memory");
 
     if (!handler) {
@@ -79,15 +97,25 @@ export class ActionExecutor {
       this.history.push({ ctx, result });
       return result;
     } catch (err) {
+      const execError = err instanceof ExecutionError
+        ? err
+        : new ExecutionError(
+            err instanceof Error ? err.message : String(err),
+            actionId,
+            err instanceof Error ? err : undefined
+          );
+
       const result: ActionResult = {
         success: false,
-        error: err instanceof Error ? err.message : String(err),
+        error: execError.message,
         actionId,
         durationMs: 0,
-        metadata: {},
+        metadata: { errorType: execError.name, errorCode: execError.code },
       };
       this.lastCtx = ctx;
       this.history.push({ ctx, result });
+
+      // Return result instead of throwing for recoverable errors
       return result;
     }
   }

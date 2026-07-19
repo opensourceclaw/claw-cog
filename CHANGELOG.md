@@ -5,6 +5,49 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.11.0] - 2026-07-19
+
+### Added
+
+- **Production Dependencies**
+  - zod: Schema validation
+  - axios: HTTP client
+  - dotenv: Environment configuration
+
+- **ESLint + Prettier Configuration**
+  - `.eslintrc.json` — TypeScript rules, naming conventions, import ordering
+  - `.prettierrc` — Code formatting config
+  - `.eslintignore` — Ignore dist, node_modules, etc.
+
+- **Enhanced Error Handling**
+  - `ExecutionError`: Action execution failures
+  - `VerificationError`: Verification check failures
+  - `PolicyViolationError`: Policy rule violations
+  - `InputValidationError`: Input validation failures
+  - `TimeoutError`: Operation timeout handling
+  - `ErrorCode` enum for programmatic error handling
+
+- **CLI Implementation**
+  - `src/cli/index.ts` — CLI entry point
+  - `src/cli/commands.ts` — Command implementations
+  - Commands: `run <task>`, `verify <input>`, `version`, `help`
+  - Options: `--verbose`, `--json`
+
+### Changed
+
+- Updated `package.json` version: 5.10.0 → 5.11.0
+- Added npm scripts: `lint`, `lint:fix`, `format`, `format:check`
+- Enhanced `ActionExecutor.register()` with input validation
+- Enhanced `ActionExecutor.execute()` with error wrapping
+- Enhanced `VerificationOrchestrator.register()` with input validation
+- Enhanced `PolicyEnforcer.addPolicy()` with input validation
+- Enhanced `PolicyEnforcer.evaluate()` with input validation
+- Enhanced `TaskTypeDetector` constructor with pattern validation
+
+### Tests
+
+- 177 tests passing, 0 failures
+
 ## [5.4.0] - 2026-07-06
 
 ### Added

@@ -9,6 +9,7 @@ import {
   type ITaskTypeDetector,
 } from "./types";
 import { DEFAULT_TASK_PATTERNS } from "./patterns";
+import { InputValidationError } from "../../exceptions";
 
 /**
  * TaskTypeDetector - Detects task types from input text
@@ -23,8 +24,43 @@ export class TaskTypeDetector implements ITaskTypeDetector {
     patterns: TaskPattern[] = DEFAULT_TASK_PATTERNS,
     confidenceThreshold: number = 0.5
   ) {
+    // Validate patterns
+    if (!Array.isArray(patterns)) {
+      throw new InputValidationError("Patterns must be an array", "patterns", typeof patterns);
+    }
+    for (const pattern of patterns) {
+      this.validatePattern(pattern);
+    }
+
+    // Validate confidence threshold
+    if (typeof confidenceThreshold !== "number" || confidenceThreshold < 0 || confidenceThreshold > 1) {
+      throw new InputValidationError(
+        "Confidence threshold must be a number between 0 and 1",
+        "confidenceThreshold",
+        confidenceThreshold
+      );
+    }
+
     this.patterns = patterns;
     this.confidenceThreshold = confidenceThreshold;
+  }
+
+  /**
+   * Validate a task pattern
+   */
+  private validatePattern(pattern: TaskPattern): void {
+    if (!pattern || typeof pattern !== "object") {
+      throw new InputValidationError("Pattern must be an object", "pattern", typeof pattern);
+    }
+    if (!pattern.type) {
+      throw new InputValidationError("Pattern must have a type", "pattern.type", pattern.type);
+    }
+    if (!Array.isArray(pattern.keywords)) {
+      throw new InputValidationError("Pattern keywords must be an array", "pattern.keywords", typeof pattern.keywords);
+    }
+    if (!Array.isArray(pattern.patterns)) {
+      throw new InputValidationError("Pattern regexes must be an array", "pattern.patterns", typeof pattern.patterns);
+    }
   }
 
   /**
@@ -39,6 +75,11 @@ export class TaskTypeDetector implements ITaskTypeDetector {
    * Detect task type with confidence score
    */
   detectWithConfidence(input: string): DetectionResult {
+    // Input validation
+    if (input !== null && typeof input !== "string") {
+      throw new InputValidationError("Input must be a string", "input", typeof input);
+    }
+
     if (!input || input.trim().length === 0) {
       return {
         type: TaskType.UNKNOWN,

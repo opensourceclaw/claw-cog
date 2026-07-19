@@ -1,5 +1,11 @@
 # claw-cog v5.x + v6.x 迭代计划 - 元认知协同
 
+> ⚠️ **此文件已废弃**: 内容已拆分为独立迭代计划文件
+> - v5.x 计划: `ITERATION_PLAN_v5.4.0.md`
+> - v6.x 计划: `ITERATION_PLAN_v6.0.0.md`
+
+---
+
 **规划时间**: 2026-06-11
 **版本范围**: v5.x - v6.x
 **Author**: Friday
@@ -17,82 +23,31 @@ claw-cog 在元认知架构中负责 **决策层面的元认知** (Decision-Leve
 
 ## v5.x 迭代计划
 
-### v5.4.0 - 任务类型检测增强
+> 详细计划见: [ITERATION_PLAN_v5.4.0.md](./ITERATION_PLAN_v5.4.0.md)
 
-**协同对象**: claw-ctx v5.0.0
+### 版本规划
 
-| 功能 | 说明 | 状态 |
+| 版本 | 功能 | 状态 |
 |------|------|------|
-| TaskTypeDetector | 任务类型识别服务化 | ⏳ |
-| TaskContextAdapter | 任务上下文适配 | ⏳ |
-
-### v5.5.0 - Reflection 增强
-
-**协同对象**: claw-ctx v5.0.0
-
-| 功能 | 说明 | 状态 |
-|------|------|------|
-| metacognitive_reflect API | 标准化反思接口 | ⏳ |
-| ReflectionHistory | 反思历史存储 | ⏳ |
+| v5.4.0 | TaskTypeDetector, TaskContextAdapter | ⏳ |
+| v5.5.0 | metacognitive_reflect API, ReflectionHistory | ⏳ |
 
 ---
 
 ## v6.x 迭代计划
 
-### v6.0.0 - MCE 集成
+> 详细计划见: [ITERATION_PLAN_v6.0.0.md](./ITERATION_PLAN_v6.0.0.md)
 
-**协同对象**: claw-ctx v6.0.0 (MCE)
+### 版本规划
 
-| 功能 | 说明 | 状态 |
+| 版本 | 功能 | 状态 |
 |------|------|------|
-| MCEReflection | 元上下文工程反思 | ⏳ |
-| ContextArtifactManager | 上下文工件管理 | ⏳ |
-| SkillEvolution | CE skills 演化 | ⏳ |
-
-### v6.1.0 - Goal Alignment
-
-**协同对象**: claw-ctx v7.0.0 (Intent Engineering)
-
-| 功能 | 说明 | 状态 |
-|------|------|------|
-| GoalAlignValidator | 目标对齐验证 | ⏳ |
-| ValueDrivenDecision | 价值驱动决策 | ⏳ |
-
----
-
-## 元认知协同架构
-
-```
-claw-cog v6.x
-    │
-    ├── TaskTypeDetector ──→ claw-ctx v5.0.0 (AdaptiveInjector)
-    │
-    ├── metacognitive_reflect ──→ claw-ctx v5.0.0 (ContextPredictor)
-    │
-    ├── MCE Integration ──→ claw-ctx v6.0.0 (MetaAgent)
-    │         │
-    │         └──→ claw-rl (Meta-Learning)
-    │         └──→ claw-rsi (Pattern Evolution)
-    │
-    └── GoalAlignValidator ──→ claw-ctx v7.0.0 (IntentEncoder)
-              │
-              └──→ claw-gov (Value Hierarchy)
-```
-
----
-
-## 版本依赖
-
-```
-claw-cog v5.x → v6.x
-├── v5.4.0: claw-ctx >= v5.0.0
-├── v5.5.0: claw-ctx >= v5.0.0
-├── v6.0.0: claw-ctx >= v6.0.0, claw-rl >= v6.0.0, claw-rsi >= v5.0.0
-└── v6.1.0: claw-ctx >= v7.0.0, claw-gov >= v7.0.0
-```
+| v6.0.0 | MCEReflection, ContextArtifactManager, SkillEvolution | ⏳ |
+| v6.1.0 | GoalAlignValidator, ValueDrivenDecision | ⏳ |
 
 ---
 
 ## 更新日志
 
 - 2026-06-11: Initial metacognition coordination plan
+- 2026-07-06: 拆分为独立迭代计划文件

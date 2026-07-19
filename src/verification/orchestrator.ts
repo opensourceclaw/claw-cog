@@ -1,4 +1,7 @@
 /** claw-cog Verification Orchestrator — TS migration */
+
+import { VerificationError } from "../exceptions";
+
 export interface VerificationRun {
   id: string;
   module: string;
@@ -14,6 +17,12 @@ export class VerificationOrchestrator {
 
   /** Register a verification check */
   register(name: string, fn: () => Promise<{ passed: boolean; score: number; details: string }>): void {
+    if (!name || name.trim() === "") {
+      throw new VerificationError("Check name cannot be empty");
+    }
+    if (typeof fn !== "function") {
+      throw new VerificationError("Check handler must be a function");
+    }
     this.checks.push({ name, fn });
   }
 
@@ -21,11 +30,16 @@ export class VerificationOrchestrator {
   async runAll(): Promise<VerificationRun[]> {
     const results: VerificationRun[] = [];
 
+    if (this.checks.length === 0) {
+      return results;
+    }
+
     for (const { name, fn } of this.checks) {
+      const runId = `vrf-${Date.now()}-${name}`;
       try {
         const result = await fn();
         results.push({
-          id: `vrf-${Date.now()}-${name}`,
+          id: runId,
           module: name,
           status: result.passed ? "passed" : "failed",
           score: result.score,
@@ -33,12 +47,21 @@ export class VerificationOrchestrator {
           timestamp: new Date().toISOString(),
         });
       } catch (e) {
+        const error = e instanceof VerificationError
+          ? e
+          : new VerificationError(
+              e instanceof Error ? e.message : String(e),
+              runId,
+              0,
+              e instanceof Error ? e : undefined
+            );
+
         results.push({
-          id: `vrf-${Date.now()}-${name}`,
+          id: runId,
           module: name,
           status: "failed",
           score: 0,
-          details: `Error: ${String(e)}`,
+          details: `Error: ${error.message}`,
           timestamp: new Date().toISOString(),
         });
       }
