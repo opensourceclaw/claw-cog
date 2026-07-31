@@ -6,3 +6,16 @@ export { Calibrator } from "./verification/calibrator"; export { VerificationOrc
 export { ConfidenceExposer } from "./confidence_exposure"; export { CogExecutor } from "./execution/executor";
 export { ExecutionRollback } from "./execution/rollback"; export { ResultCollector } from "./execution/result";
 export { ExecutionContextManager } from "./execution/context";
+// v5.11.0: Export error classes
+export {
+  CogException,
+  ConfidenceTooLowError,
+  ExecutionError,
+  VerificationError,
+  PolicyViolationError,
+  InputValidationError,
+  TimeoutError,
+  ErrorCode,
+  isCogException,
+  getErrorCode,
+} from "./exceptions";

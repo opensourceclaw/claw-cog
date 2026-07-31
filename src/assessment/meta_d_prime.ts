@@ -29,8 +29,7 @@ export class MetaDPrime {
     const b4 = 66.8013118877197, b5 = -13.2806815528857;
     const c1 = -7.78489400243029e-3, c2 = -0.322396458041136;
     const c3 = -2.40075827716184, d1 = -7.78469570904146e-3, d2 = -0.32246712907004;
-    const d3 = -2.445134137143, e1 = 0.00778469570904146, e2 = 0.32246712907004;
-    const e3 = 2.445134137143;
+    const d3 = -2.445134137143;
     const q = p - 0.5;
     let r: number;
     if (Math.abs(q) <= 0.425) {
@@ -39,7 +38,7 @@ export class MetaDPrime {
     }
     r = p < 0.5 ? p : 1 - p;
     r = Math.sqrt(-Math.log(r));
-    let val = ((((c3 * r + c2) * r + c1) * r) / ((d3 * r + d2) * r + d1));
+    const val = ((((c3 * r + c2) * r + c1) * r) / ((d3 * r + d2) * r + d1));
     return q > 0 ? -val : val;
   }
 }
@@ -73,7 +72,6 @@ export function computeMetaDPrime(confidences: number[], correctness: boolean[])
   let highConfidence = 0;
   let lowConfidence = 0;
   let sumConfCorrect = 0;
-  let sumSquaredDiffCorrect = 0;
   let correctCount = 0;
 
   for (let i = 0; i < n; i++) {
@@ -97,10 +95,6 @@ export function computeMetaDPrime(confidences: number[], correctness: boolean[])
   }
 
   const calculator = new MetaDPrime();
-  
-  // Handle perfect performance case - don't clamp to 0.99 when there's perfect separation
-  const rawHitRate = highConfidence > 0 ? hits / highConfidence : 0;
-  const rawFaRate = lowConfidence > 0 ? falseAlarms / lowConfidence : 0;
   
   const dPrimeResult = calculator.calculate(
     hits,

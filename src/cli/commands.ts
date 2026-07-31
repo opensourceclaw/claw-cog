@@ -4,7 +4,6 @@
  */
 
 import { ActionExecutor } from "../execution/executor";
-import { VerificationOrchestrator } from "../verification/orchestrator";
 import { PolicyEnforcer } from "../governance/policy";
 import { TaskTypeDetector } from "../modules/task-type/detector";
 import { TaskType } from "../modules/task-type/types";
@@ -51,7 +50,6 @@ function showVersion(): void {
  */
 function runTask(task: string, options: { verbose?: boolean; json?: boolean }): void {
   const detector = new TaskTypeDetector();
-  const executor = new ActionExecutor();
 
   // Detect task type
   const detection = detector.detectWithConfidence(task);
@@ -112,14 +110,15 @@ function verifyInput(input: string, options: { verbose?: boolean; json?: boolean
       console.log(`✗ Input denied: ${result.explanation}`);
     }
   } catch (error) {
+    const errorMessage = error instanceof Error ? error.message : String(error);
     if (options.json) {
       console.log(JSON.stringify({
         input,
-        error: error instanceof Error ? error.message : String(error),
+        error: errorMessage,
         allowed: false
       }, null, 2));
     } else {
-      console.log(`✗ Policy violation: ${error instanceof Error ? error.message : String(error)}`);
+      console.log(`✗ Policy violation: ${errorMessage}`);
     }
   }
 }
