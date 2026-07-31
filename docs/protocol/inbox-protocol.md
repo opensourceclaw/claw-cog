@@ -1,12 +1,32 @@
-> **Synced from DevClaw** on 2026-07-24 · This project: claw-cog
-
 # Inbox Communication Protocol
 
-**Version**: 3.3
-**Date**: 2026-07-21
+**Version**: 3.6
+**Date**: 2026-07-28
 **Status**: Active
 
 ---
+
+## v3.6 Changelog (2026-07-28)
+
+- **Added**: `git-commit` SubStage in RELEASE Stage (Friday executes after Edith acceptance)
+- **Rationale**: Three-Powers Separation — Developer (Jarvis) should not commit their own code
+- **Flow**: Edith accepts working directory → Friday commits → Friday releases
+- **Context**: Code commit by independent party ensures accountability chain
+
+## v3.5 Changelog (2026-07-27)
+
+- **Changed**: `inbox-friday/` → `inbox-results/` (通用命名，与 Stage 命名模式一致)
+- **Added**: BUILD Stage 明确集成测试、回归测试、安全扫描定义
+- **Context**: internal-verify 移除后的验证工作重新分配
+
+## v3.4 Changelog (2026-07-27)
+
+- **Fixed**: Aligned SubStage definitions with Methodology v3.3 (CODE Stage with 5 SubStages)
+- **Removed**: internal-verify SubStage (deprecated in Methodology v3.3)
+- **Added**: `inbox-release/` directory for RELEASE Stage approval workflow
+- **Added**: CODE SubStage Execution Flow (detailed-design → design-review → implementation → code-review → unit-test)
+- **Fixed**: Unified naming to `inbox-governance/` (was `inbox-gov/`)
+- **Context**: Methodology-Inbox Consistency Audit (2026-07-27)
 
 ## v3.3 Changelog (2026-07-21)
 
@@ -156,7 +176,7 @@ The judicial oversight is achieved through a **protocol固化** (hardcoded) flow
 │       │                                                              │
 │       ├── 8. Write Supervisor Report                               │
 │       │     → inbox/inbox-supervisor/report-{uuid}.md              │
-│       │     → inbox/inbox-friday/ (notify Friday)                 │
+│       │     → inbox/inbox-results/ (notify Friday)                 │
 │       │                                                              │
 │       ▼                                                              │
 ┌─────────────────────────────────────────────────────────────────────┐
@@ -193,7 +213,7 @@ The judicial oversight is achieved through a **protocol固化** (hardcoded) flow
 - Read Supervisor Request from inbox-test/
 - Read corresponding StageTransitionEvent from stage-events/
 - Execute all 7 checks
-- Write report to inbox-supervisor/ AND inbox-friday/
+- Write report to inbox-supervisor/ AND inbox-results/
 
 **Peter CAN**:
 - Override veto by writing to inbox-governance/overrides/{eventId}.md
@@ -212,8 +232,10 @@ The judicial oversight is achieved through a **protocol固化** (hardcoded) flow
 | **TestAgent** | Tester | `inbox-test/` | Independent testing |
 | **DeployAgent** | Builder | `inbox-deploy/` | Deployment |
 | **OpsAgent** | Builder | `inbox-ops/` | Operations |
-| **GovernanceAgent** | Planner | `inbox-gov/` | Governance |
-| **ResultCollector** | Planner | `inbox-friday/` | Collect results |
+| **GovernanceAgent** | Planner | `inbox-governance/` | Governance |
+| **ReleaseAgent** | Planner | `inbox-release/` | Release approval |
+| **ResultCollector** | Planner | `inbox-results/` (v3.5) | Collect results |
+| | | `inbox-friday/` (deprecated) | Legacy alias |
 
 ---
 
@@ -233,6 +255,9 @@ Each project has its own inbox directory at the project root:
     ├── inbox-test/       # Friday → Edith: Test tasks
     │   ├── *.md          # Task files
     │   └── processed/    # Completed tasks
+    ├── inbox-release/    # Friday → Peter: Release approval (v3.4)
+    │   ├── *.md          # Approval request files
+    │   └── processed/    # Completed approvals
     ├── inbox-deploy/     # Friday → Jarvis: Deploy tasks
     │   ├── *.md          # Task files
     │   └── processed/    # Completed tasks
@@ -240,12 +265,16 @@ Each project has its own inbox directory at the project root:
     │   ├── *.md          # Task files
     │   └── processed/    # Completed tasks
     ├── inbox-governance/ # Friday → Governance tasks
+    │   ├── stage-events/   # StageTransitionEvent files
+    │   ├── overrides/      # Peter override files
     │   ├── *.md          # Task files
     │   └── processed/    # Completed tasks
-    └── inbox-friday/     # Jarvis/Edith → Friday: Results
+    └── inbox-results/     # Jarvis/Edith → Friday: Results (v3.5)
         ├── *.md          # Result files
         └── processed/    # Archived results
 ```
+
+**Note**: `inbox-friday/` is deprecated in favor of `inbox-results/`. Both directories may exist during migration, but new implementations should use `inbox-results/`.
 
 ### Legacy Structure (Deprecated)
 
@@ -264,13 +293,13 @@ comm/
 
 1. Scan `{project}/inbox/inbox-code/` for new tasks
 2. Filter by `To: Jarvis` or `To: Code Agent` in task header
-3. Process task and write results to `{project}/inbox/inbox-friday/`
+3. Process task and write results to `{project}/inbox/inbox-results/`
 
 ### Edith (Test Agent)
 
 1. Scan `{project}/inbox/inbox-test/` for new tasks
 2. Filter by `To: Edith` or `To: Test Agent` in task header
-3. Process task and write results to `{project}/inbox/inbox-friday/`
+3. Process task and write results to `{project}/inbox/inbox-results/`
 
 ### Key Discovery Rules
 
@@ -291,19 +320,19 @@ Friday (PlanAgent)
     ├─→ inbox/ inbox-test/      (→ Edith: Testing)
     ├─→ inbox/ inbox-deploy/    (→ Jarvis: Deployment)
     ├─→ inbox/ inbox-ops/       (→ Jarvis: Operations)
-    └─→ inbox/ inbox-gov/       (→ Governance: Governance)
+    └─→ inbox/ inbox-governance/  (→ Governance: Governance)
          │
          ↓
     Jarvis/Edith processes task
          │
          ↓
-    Writes result to {project}/inbox/inbox-friday/
+    Writes result to {project}/inbox/inbox-results/
          │
          ↓
     Friday reads result and continues pipeline
 ```
 
-## SubStage & Gate Enforcement (v3.0, 2026-07-16)
+## SubStage & Gate Enforcement (v3.4, 2026-07-27)
 
 ### Mandatory SubStages
 
@@ -312,19 +341,75 @@ Each Stage has mandatory SubStages that **MUST NOT be skipped**. Friday is respo
 | Stage | SubStage | Owner | Gate | Skip Allowed? |
 |-------|----------|:-----:|------|:------------:|
 | **PLAN** | plan-draft | Friday | Plan Approval Gate | ❌ |
-| **DESIGN** | detailed-design | Jarvis | — | ❌ |
+| **CODE** | detailed-design | Jarvis | — | ❌ |
 | | design-review | Friday | Design Review Gate | ❌ |
-| **BUILD** | implementation | Jarvis | — | ❌ |
-| | **code-review** | **Friday** | **Code Review Gate** | **❌** |
-| | internal-verify | Friday | — | ❌ |
+| | implementation | Jarvis | — | ❌ |
+| | code-review | Friday | Code Review Gate | ❌ |
+| | unit-test | Jarvis | Unit Test Gate | ❌ |
+| **BUILD** | build-compile | CI | Build Gate | ❌ |
 | **TEST** | test-acceptance | TestAgent | Test Acceptance Gate | ❌ |
-| **RELEASE** | release-approval | Peter | Release Approval Gate | ❌ |
+| **RELEASE** | git-commit | Friday | — | ❌ |
+| | release-approval | Peter | Release Approval Gate | ❌ |
+
+### CODE Stage SubStage Flow (v3.4)
+
+CODE Stage contains 5 SubStages with 2 Gates. The execution flow is:
+
+```
+1. Jarvis: detailed-design
+   └─→ Write DesignDoc → inbox-code/design/{pipelineId}.md
+
+2. Friday: design-review
+   └─→ Read DesignDoc
+   └─→ Write DesignReviewResult → inbox-design-review/{pipelineId}.md
+   └─→ Gate: DesignReviewGate checks APPROVED status
+
+3. Jarvis: implementation
+   └─→ Write code to source files
+   └─→ Write ImplementationReport → inbox-code/implement/{pipelineId}.md
+
+4. Friday: code-review
+   └─→ Read all modified source files
+   └─→ Write CodeReviewResult → inbox-code-review/{pipelineId}.md
+   └─→ Gate: CodeReviewGate checks APPROVED status
+
+5. Jarvis: unit-test
+   └─→ Run npm test
+   └─→ Write UnitTestReport → inbox-results/unit-test-{pipelineId}.md
+   └─→ Gate: UnitTestGate checks test pass + coverage
+```
+
+### Micro-Process Directories (v3.4)
+
+CODE Stage uses specific directories for SubStage communication:
+
+| Directory | Writer | Reader | Content |
+|-----------|:------:|:------:|--------|
+| `inbox-code/design/` | Jarvis | Friday | Design documents |
+| `inbox-design-review/` | Friday | Gate | Design review results |
+| `inbox-code/implement/` | Jarvis | Friday | Implementation reports |
+| `inbox-code-review/` | Friday | Gate | Code review results |
+
+### Design Review SubStage
+
+After Jarvis completes detailed design, Friday **MUST** perform a Design Review before implementation.
+
+**Design Review Checklist**:
+1. Architecture consistency with existing codebase
+2. Interface definitions completeness
+3. Dependency direction correctness (no circular deps)
+4. Testability of the design
+5. Output explicit APPROVED or CHANGES_REQUESTED verdict
+
+**Enforcement**:
+- Friday **MUST NOT** approve implementation until Design Review is APPROVED
+- Friday **MUST** log the Design Review result in `inbox-design-review/`
 
 ### Code Review SubStage (CRITICAL)
 
-After Jarvis completes BUILD implementation, Friday **MUST** perform a Code Review before:
-- Sending the Edith acceptance task
-- Proceeding to TEST Stage
+After Jarvis completes implementation, Friday **MUST** perform a Code Review before:
+- Running unit tests
+- Proceeding to BUILD Stage
 
 **Code Review Checklist**:
 1. Read all new/modified source files
@@ -335,8 +420,8 @@ After Jarvis completes BUILD implementation, Friday **MUST** perform a Code Revi
 
 **Enforcement**:
 - Friday **MUST NOT** write to `inbox/inbox-test/` until Code Review is APPROVED
-- Friday **MUST** log the Code Review result in `inbox/inbox-friday/` before proceeding
-- If Code Review finds blocking issues, Friday **MUST** send a fix task to Jarvis before continuing
+- Friday **MUST** log the Code Review result in `inbox-code-review/`
+- If Code Review finds blocking issues, Friday **MUST** send a fix task to Jarvis
 
 ### Friday Self-Audit
 
@@ -345,7 +430,7 @@ Before any Stage transition, Friday **MUST** self-audit against this checklist:
 ```
 □ Is the current SubStage complete?
 □ Is the Gate for this SubStage passed?
-□ Have I written the result to inbox-friday?
+□ Have I written the result to inbox-results?
 □ Am I about to skip any mandatory SubStage?
 ```
 
@@ -509,6 +594,8 @@ If `Project Location` is missing:
 
 | Version | Date       | Changes                             |
 | ------- | ---------- | ----------------------------------- |
+| 3.4     | 2026-07-27 | Aligned SubStages with Methodology v3.3 (CODE Stage with 5 SubStages), removed internal-verify, added inbox-release/, added CODE SubStage execution flow |
+| 3.3     | 2026-07-21 | Added CompletePipelineGate enforcement (rc.17) |
 | 3.2     | 2026-07-21 | Added inbox-supervisor/, stage-events/, StageTransitionEvent, SupervisorReport (rc.16 Separation of Powers) |
 | 3.1     | 2026-07-16 | Added configurable agent role names, platform defaults |
 | 3.0     | 2026-07-16 | Added SubStage & Gate Enforcement, mandatory Code Review |
@@ -625,4 +712,60 @@ Written by Peter to `inbox-governance/overrides/{eventId}.md` to bypass a vetoed
 ---
 
 Override recorded. Friday may proceed.
+```
+
+### Release Approval Request Format (v3.4)
+
+Written by Friday to `inbox-release/` for Peter approval before RELEASE Stage.
+
+```markdown
+# Release Approval Request
+
+**From**: Friday (A)
+**To**: Peter
+**Date**: {ISO 8601}
+**PipelineId**: {pipelineId}
+**Project**: {project}
+**Version**: {version}
+
+---
+
+## Release Summary
+
+- Version: {version}
+- Changes: {summary}
+- Test Results: PASS/FAIL
+- Changelog: {link}
+
+## Checklist
+
+- [ ] All SubStages completed
+- [ ] All Gates passed
+- [ ] Edith acceptance test passed
+- [ ] CHANGELOG.md updated
+- [ ] Documentation updated
+
+## Request
+
+Please approve release to proceed.
+```
+
+### Release Approval Response Format (v3.4)
+
+Written by Peter to `inbox-release/` after review.
+
+```markdown
+# Release Approval Response
+
+**From**: Peter
+**To**: Friday (A)
+**Date**: {ISO 8601}
+**PipelineId**: {pipelineId}
+**Decision**: APPROVED / REJECTED
+
+---
+
+## Reason
+
+{reason for approval or rejection}
 ```
