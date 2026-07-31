@@ -5,6 +5,23 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.12.0] - 2026-07-31
+
+### Changed
+
+- **TypeScript Migration Complete**
+  - Python tests reduced: 54 → 10 (target ≤10 ✅)
+  - New TypeScript tests: agent, bridge, boundary, c1, reflective, indicators
+  - Removed .pytest_cache and tests/__pycache__
+  - All 214 tests pass
+
+### Fixed
+
+- **ESLint Errors**
+  - meta_d_prime.ts: removed unused variables
+  - bridge.ts: added type safety
+  - cli/commands.ts: cleaned up imports
+
 ## [5.11.0] - 2026-07-19
 
 ### Added

@@ -23,9 +23,9 @@ describe("C1Layer", () => {
     const c0Result = c0.process("test content");
     const result = c1.process(c0Result);
     expect(result).toBeDefined();
-    expect(result.output).toBeDefined();
     expect(result.confidence).toBeGreaterThanOrEqual(0);
     expect(result.confidence).toBeLessThanOrEqual(1);
+    expect(result.relevance).toBeDefined();
   });
 
   it("should handle empty c0 result", () => {
