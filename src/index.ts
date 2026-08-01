@@ -19,3 +19,11 @@ export {
   isCogException,
   getErrorCode,
 } from "./exceptions";
+
+// v6.0.0: Cognition Capability
+export { CognitionCapabilityAdapter } from "./capabilities/CognitionCapabilityAdapter";
+export type { ICognitionCapability, DecisionResult, AssessmentResult, MetaDReport } from "./capabilities/ICognitionCapability";
+
+// v6.1.0: Inference Capability
+export { InferenceCapabilityAdapter } from "./capabilities/InferenceCapabilityAdapter";
+export type { IInferenceCapability, InferOptions, InferResult, InferenceStatus } from "./capabilities/IInferenceCapability";
