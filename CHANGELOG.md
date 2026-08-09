@@ -5,6 +5,23 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [6.3.0] - 2026-08-10
+
+### Added
+- **LoadEstimator** (`src/monitoring/load-estimator.ts`): Real-time cognitive load estimation from C0/C1/C2 (attention, memory pressure, task complexity, metacognitive) with configurable weights
+- **LoadThreshold** (`src/monitoring/load-threshold.ts`): Configurable 3-level threshold detection (normal/warning/overload) with AlertEvent generation on level transitions
+- **BehaviorHints** (`src/monitoring/behavior-hints.ts`): Load-aware behavior suggestions (defer/simplify/compact) with alert-boosted priority and sudden spike detection
+
+### Changed
+- `CognitiveSnapshot`: added optional `load?: LoadEstimate` field
+- `TrendReport`: added `avgLoad` and `loadTrend` fields
+- `cog_state` tool output: includes load information
+- `src/index.ts`: +6 exports (LoadEstimator, LoadThreshold, BehaviorHints + types)
+
+### Tests
+- 16 new tests across 3 files (251 total, 0 regressions)
+- TestAgent independent verification: PASS
+
 ## [6.2.0] - 2026-08-09
 
 ### Added
