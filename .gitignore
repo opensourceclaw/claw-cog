@@ -1,5 +1,13 @@
 node_modules/
 dist/
+dist_scripts/
 .DS_Store
 .coverage
 htmlcov/
+
+# DevClaw pipeline runtime state
+.devclaw/
+
+# Inbox ack/temp files
+inbox/inbox-test/ack/
+inbox/inbox-results/-ack.md
