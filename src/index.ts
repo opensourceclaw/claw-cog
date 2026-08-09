@@ -27,3 +27,13 @@ export type { ICognitionCapability, DecisionResult, AssessmentResult, MetaDRepor
 // v6.1.0: Inference Capability
 export { InferenceCapabilityAdapter } from "./capabilities/InferenceCapabilityAdapter";
 export type { IInferenceCapability, InferOptions, InferResult, InferenceStatus } from "./capabilities/IInferenceCapability";
+
+// v6.2.0: Cognitive State Visualization
+export { StateSnapshot } from "./visualization/state-snapshot.js";
+export type { CognitiveSnapshot } from "./visualization/state-snapshot.js";
+export { StateHistory } from "./visualization/state-history.js";
+export type { HistoryRecord, TrendReport } from "./visualization/state-history.js";
+export { StatePublisher } from "./visualization/state-publisher.js";
+export type { SnapshotSubscriber } from "./visualization/state-publisher.js";
+export { cogState } from "./tools/cog_state.js";
+export type { CogStateInput, CogStateOutput } from "./tools/cog_state.js";

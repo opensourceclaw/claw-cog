@@ -5,6 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [6.2.0] - 2026-08-09
+
+### Added
+- **StateSnapshot** (`src/visualization/state-snapshot.ts`): Capture cognitive state (C0/C1/C2 + meta-d') from ConsciousAgent
+- **StateHistory** (`src/visualization/state-history.ts`): Track state transitions over time with query and trend export
+- **StatePublisher** (`src/visualization/state-publisher.ts`): Pub/sub mechanism for cognitive state change notifications
+- **cog_state tool** (`src/tools/cog_state.ts`): DevClaw plugin tool returning current cognitive snapshot as JSON
+- `ConsciousAgent.getLastProcessResult()`: Expose last process result for snapshot capture
+- `ConsciousAgent.getConfidenceHistory()`/`getCorrectnessHistory()`: Read-only access to calibration data
+- `ICognitionCapability.getSnapshot()`: New interface method
+
+### Tests
+- 21 new tests (235 total, 0 regressions)
+- Edith independent verification: PASS
+
 ## [6.1.0] - 2026-08-01
 
 ### Added

@@ -7,9 +7,13 @@
  */
 
 import { C0Layer } from "../layers/c0";
+import type { C0Result } from "../layers/c0";
 import { C1Layer } from "../layers/c1";
+import type { C1Result } from "../layers/c1";
 import { C2Layer } from "../layers/c2";
+import type { C2Result } from "../layers/c2";
 import { computeMetaDPrime } from "../assessment/meta_d_prime";
+import type { MetaDResult } from "../assessment/meta_d_prime";
 import type {
   ConsciousnessState, MetaDReport, TemporalState,
   ClawMemBridge,
@@ -48,6 +52,15 @@ export class ConsciousAgent {
   private _sessionStart = Date.now();
   private _memBridge: ClawMemBridge | null = null;
 
+  // v6.2.0 — Last process result for StateSnapshot
+  private _lastProcessResult: {
+    c0: C0Result;
+    c1: C1Result;
+    c2: C2Result;
+    metaD?: MetaDResult;
+    timestamp: number;
+  } | null = null;
+
   constructor(config: AgentConfig = {}, memBridge?: ClawMemBridge) {
     this.config = { ...DEFAULT_CONFIG, ...config };
     this.c0 = new C0Layer();
@@ -83,8 +96,20 @@ export class ConsciousAgent {
     // C2
     const c2 = this.c2.process(c1, metaD);
 
+    // v6.2.0 — Store last result for StateSnapshot
+    this._lastProcessResult = { c0, c1, c2, metaD, timestamp: Date.now() };
+
     return { c0, c1, c2, metaD };
   }
+
+  /** v6.2.0 — Expose last process result for StateSnapshot. Returns null if no processing yet. */
+  getLastProcessResult() {
+    return this._lastProcessResult;
+  }
+
+  /** v6.2.0 — Read tracking histories (read-only copies). */
+  getConfidenceHistory(): number[] { return [...this._confidenceHistory]; }
+  getCorrectnessHistory(): boolean[] { return [...this._correctnessHistory]; }
 
   /** Record feedback for meta-cognitive calibration. */
   recordFeedback(confidence: number, wasCorrect: boolean): void {

@@ -21,9 +21,13 @@ export interface MetaDReport {
   warning?: string;
 }
 
+import type { CognitiveSnapshot } from "../visualization/state-snapshot.js";
+
 export interface ICognitionCapability {
   calibrate(confidence: number, wasCorrect: boolean): Promise<void>;
   decide(input: string): Promise<DecisionResult>;
   assess(output: unknown): Promise<AssessmentResult>;
   getMetaD(): Promise<MetaDReport>;
+  /** v6.2.0 — Capture cognitive state snapshot */
+  getSnapshot(): Promise<CognitiveSnapshot>;
 }

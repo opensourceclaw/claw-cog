@@ -1,15 +1,29 @@
 /**
- * claw-cog v6.0.0 — Cognition Capability Adapter
+ * claw-cog v6.2.0 — Cognition Capability Adapter
  */
-import { ConsciousAgent } from "../core/agent";
-import type { ICognitionCapability, DecisionResult, AssessmentResult, MetaDReport } from "./ICognitionCapability";
+import { ConsciousAgent } from "../core/agent.js";
+import { StateSnapshot } from "../visualization/state-snapshot.js";
+import type { CognitiveSnapshot } from "../visualization/state-snapshot.js";
+import { StateHistory } from "../visualization/state-history.js";
+import { StatePublisher } from "../visualization/state-publisher.js";
+import type { ICognitionCapability, DecisionResult, AssessmentResult, MetaDReport } from "./ICognitionCapability.js";
 
 export class CognitionCapabilityAdapter implements ICognitionCapability {
   private agent = new ConsciousAgent();
   private calibrationCount = 0;
 
+  // v6.2.0 — Visualization
+  private snapshot: StateSnapshot;
+  private history: StateHistory;
+  private publisher: StatePublisher;
+
+  constructor() {
+    this.snapshot = new StateSnapshot(this.agent);
+    this.history = new StateHistory();
+    this.publisher = new StatePublisher();
+  }
+
   async calibrate(confidence: number, wasCorrect: boolean): Promise<void> {
-    // Track calibration for meta-d' computation
     this.agent.recordFeedback(confidence, wasCorrect);
     this.calibrationCount++;
   }
@@ -41,5 +55,13 @@ export class CognitionCapabilityAdapter implements ICognitionCapability {
       confidence: metrics.calibrationScore ?? 0,
       warning: undefined,
     };
+  }
+
+  // v6.2.0
+  async getSnapshot(): Promise<CognitiveSnapshot> {
+    const snap = this.snapshot.capture();
+    this.history.record(snap, "manual");
+    this.publisher.publish(snap);
+    return snap;
   }
 }
