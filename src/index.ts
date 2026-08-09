@@ -37,3 +37,11 @@ export { StatePublisher } from "./visualization/state-publisher.js";
 export type { SnapshotSubscriber } from "./visualization/state-publisher.js";
 export { cogState } from "./tools/cog_state.js";
 export type { CogStateInput, CogStateOutput } from "./tools/cog_state.js";
+
+// v6.3.0: Cognitive Load Monitoring
+export { LoadEstimator } from "./monitoring/load-estimator.js";
+export type { LoadLevel, LoadEstimate, WeightConfig } from "./monitoring/load-estimator.js";
+export { LoadThreshold } from "./monitoring/load-threshold.js";
+export type { ThresholdConfig, AlertEvent } from "./monitoring/load-threshold.js";
+export { BehaviorHints } from "./monitoring/behavior-hints.js";
+export type { HintType, BehaviorHint } from "./monitoring/behavior-hints.js";

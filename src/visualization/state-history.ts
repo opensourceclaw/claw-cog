@@ -21,6 +21,8 @@ export interface TrendReport {
   avgMetaCogConfidence: number;
   avgMetaDPrime: number;
   avgEfficiency: number;
+  avgLoad: number;
+  loadTrend: "rising" | "falling" | "stable";
   trendDirection: "rising" | "falling" | "stable";
 }
 
@@ -74,13 +76,13 @@ export class StateHistory {
         totalSnapshots: 0,
         consciousnessDistribution: { C0: 0, C1: 0, C2: 0 },
         avgActivation: 0, avgConfidence: 0, avgMetaCogConfidence: 0,
-        avgMetaDPrime: 0, avgEfficiency: 0,
+        avgMetaDPrime: 0, avgEfficiency: 0, avgLoad: 0, loadTrend: "stable",
         trendDirection: "stable",
       };
     }
 
     const dist = { C0: 0, C1: 0, C2: 0 };
-    let sumActivation = 0, sumConfidence = 0, sumMetaCog = 0, sumMetaD = 0, sumEfficiency = 0;
+    let sumActivation = 0, sumConfidence = 0, sumMetaCog = 0, sumMetaD = 0, sumEfficiency = 0, sumLoad = 0, loadCount = 0;
     let metaDCount = 0;
 
     for (const r of windowRecords) {
@@ -93,12 +95,19 @@ export class StateHistory {
         sumEfficiency += r.snapshot.metaD.efficiency;
         metaDCount++;
       }
+      if (r.snapshot.load) {
+        sumLoad += r.snapshot.load.score;
+        loadCount++;
+      }
     }
 
     const n = windowRecords.length;
     const half = Math.floor(n / 2);
     const firstHalfAvg = windowRecords.slice(0, half).reduce((s, r) => s + r.snapshot.c1.confidence, 0) / (half || 1);
     const secondHalfAvg = windowRecords.slice(half).reduce((s, r) => s + r.snapshot.c1.confidence, 0) / (n - half || 1);
+    const loadFirstHalf = windowRecords.slice(0, half).reduce((s, r) => s + (r.snapshot.load?.score ?? 0), 0) / (half || 1);
+    const loadSecondHalf = windowRecords.slice(half).reduce((s, r) => s + (r.snapshot.load?.score ?? 0), 0) / (n - half || 1);
+    const loadTrend = loadSecondHalf - loadFirstHalf > 0.05 ? "rising" : loadSecondHalf - loadFirstHalf < -0.05 ? "falling" : "stable";
     const trend = secondHalfAvg - firstHalfAvg > 0.05 ? "rising" : secondHalfAvg - firstHalfAvg < -0.05 ? "falling" : "stable";
 
     return {
@@ -110,6 +119,8 @@ export class StateHistory {
       avgMetaCogConfidence: Math.round((sumMetaCog / n) * 1000) / 1000,
       avgMetaDPrime: metaDCount > 0 ? Math.round((sumMetaD / metaDCount) * 1000) / 1000 : 0,
       avgEfficiency: metaDCount > 0 ? Math.round((sumEfficiency / metaDCount) * 1000) / 1000 : 0,
+      avgLoad: loadCount > 0 ? Math.round((sumLoad / loadCount) * 1000) / 1000 : 0,
+      loadTrend: loadTrend as TrendReport["loadTrend"],
       trendDirection: trend as TrendReport["trendDirection"],
     };
   }

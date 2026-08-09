@@ -5,6 +5,7 @@
 
 import type { ConsciousAgent } from "../core/agent.js";
 import type { GovernanceDecision } from "../types.js";
+import type { LoadEstimate } from "../monitoring/load-estimator.js";
 
 export interface CognitiveSnapshot {
   c0: {
@@ -32,6 +33,7 @@ export interface CognitiveSnapshot {
     type2Accuracy: number;
   } | null;
   consciousnessLevel: "C0" | "C1" | "C2";
+  load?: LoadEstimate;
   timestamp: number;
 }
 
