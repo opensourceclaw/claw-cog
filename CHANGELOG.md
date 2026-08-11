@@ -6,6 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [6.4.0] - 2026-08-11
 
+## [6.5.0] - 2026-08-11
+
+### Added
+- ABEvaluator: A/B comparison engine for strategy paths (control vs treatment)
+- DecisionTracker: Decision quality tracking with outcome scoring
+- DashboardData: JSON export for claw-eva consumption
+- New types: ABResult, DecisionEntry, DashboardExport
+- 4 new test files, total 294 tests
+
 ### Added
 - Adaptive Cognitive Strategies: StrategyCatalog, StrategySelector, StrategyFeedback, SelfTuning
 - CogStrategy enum (Focused / Exploratory / Conservative) with strategy profiles

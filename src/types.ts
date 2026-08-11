@@ -49,3 +49,59 @@ export interface StrategyFeedbackEntry {
   };
   timestamp: number;
 }
+
+// v6.5.0: A/B Evaluation + Decision Quality
+
+export interface ABResult {
+  control: { avgScore: number; count: number };
+  treatment: { avgScore: number; count: number };
+  winner: "control" | "treatment" | "inconclusive";
+  confidence: number;
+  sampleSize: number;
+}
+
+export interface DecisionEntry {
+  timestamp: number;
+  strategy: CogStrategy;
+  decisionType: string;
+  outcome: "passed" | "failed" | "needs_fix";
+  reviewPassed: boolean;
+  correctionsNeeded: number;
+}
+
+export interface DashboardExport {
+  version: string;
+  generatedAt: number;
+  strategyStats: Record<CogStrategy, { avgLatency: number; avgMemory: number; count: number }>;
+  abComparison: ABResult | null;
+  decisionQuality: { score: number; history: DecisionEntry[] };
+  weightEvolution: Record<TaskType, Record<LoadLevel, Record<CogStrategy, number>>>;
+}
+
+// v6.5.0: A/B Evaluation + Decision Quality
+
+export interface ABResult {
+  control: { avgScore: number; count: number };
+  treatment: { avgScore: number; count: number };
+  winner: "control" | "treatment" | "inconclusive";
+  confidence: number;
+  sampleSize: number;
+}
+
+export interface DecisionEntry {
+  timestamp: number;
+  strategy: CogStrategy;
+  decisionType: string;
+  outcome: "passed" | "failed" | "needs_fix";
+  reviewPassed: boolean;
+  correctionsNeeded: number;
+}
+
+export interface DashboardExport {
+  version: string;
+  generatedAt: number;
+  strategyStats: Record<CogStrategy, { avgLatency: number; avgMemory: number; count: number }>;
+  abComparison: ABResult | null;
+  decisionQuality: { score: number; history: DecisionEntry[] };
+  weightEvolution: Record<TaskType, Record<LoadLevel, Record<CogStrategy, number>>>;
+}

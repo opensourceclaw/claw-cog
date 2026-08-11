@@ -1,4 +1,7 @@
-export { STRATEGY_PROFILES, getStrategyProfile } from "./StrategyCatalog";
-export { StrategySelector } from "./StrategySelector";
-export { StrategyFeedback } from "./StrategyFeedback";
-export { SelfTuning } from "./SelfTuning";
+export { getStrategyProfile, STRATEGY_PROFILES } from "./StrategyCatalog.js";
+export { StrategySelector } from "./StrategySelector.js";
+export { StrategyFeedback } from "./StrategyFeedback.js";
+export { SelfTuning } from "./SelfTuning.js";
+export { ABEvaluator } from "./ABEvaluator.js";
+export { DecisionTracker } from "./DecisionTracker.js";
+export { generateDashboardData } from "./DashboardData.js";
