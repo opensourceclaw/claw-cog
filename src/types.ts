@@ -8,3 +8,44 @@ export type ClawMemBridge = { search: (query: string, limit: number) => Array<Re
 export type ConsciousnessState = { gnwtEnabled: boolean; metaDEnabled: boolean; temporalEnabled: boolean; confidenceThreshold: number; currentLayer: number; };
 export type MetaDReport = { metaDPrime: number; meanConfidence: number; confidenceVariance: number; type1Accuracy: number; calibrationScore: number; };
 export type TemporalState = { sessionStart: number; sessionElapsedMs: number; temporalAwareness: string; dayProgress: number; };
+
+// v6.4.0: Adaptive Cognitive Strategies
+export enum CogStrategy {
+  Focused = "focused",
+  Exploratory = "exploratory",
+  Conservative = "conservative",
+}
+
+export type TaskType = "code_analysis" | "conversation" | "reflection";
+export type LoadLevel = "low" | "medium" | "high" | "critical";
+
+export interface StrategyProfile {
+  strategy: CogStrategy;
+  maxConcurrency: number;
+  maxMemoryMb: number;
+  preferredDepth: number;
+}
+
+export interface StrategyInput {
+  taskType: TaskType;
+  loadLevel: LoadLevel;
+  currentMemoryMb: number;
+}
+
+export interface StrategyOutput {
+  selectedStrategy: CogStrategy;
+  profile: StrategyProfile;
+  confidence: number;
+}
+
+export interface StrategyFeedbackEntry {
+  strategy: CogStrategy;
+  taskType: TaskType;
+  loadLevel: LoadLevel;
+  metrics: {
+    latencyMs: number;
+    precision?: number;
+    memoryUsedMb: number;
+  };
+  timestamp: number;
+}

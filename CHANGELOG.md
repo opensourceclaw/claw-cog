@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
+
+## [6.4.0] - 2026-08-11
+
+### Added
+- Adaptive Cognitive Strategies: StrategyCatalog, StrategySelector, StrategyFeedback, SelfTuning
+- CogStrategy enum (Focused / Exploratory / Conservative) with strategy profiles
+- Weight-matrix based strategy selection by taskType x loadLevel
+- EMA-based (alpha=0.3) self-tuning from feedback metrics
+- getCurrentStrategy() integration in cog_state.ts
+- 5 new test files (18 tests), total 269 tests
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [6.3.0] - 2026-08-10

@@ -45,3 +45,6 @@ export { LoadThreshold } from "./monitoring/load-threshold.js";
 export type { ThresholdConfig, AlertEvent } from "./monitoring/load-threshold.js";
 export { BehaviorHints } from "./monitoring/behavior-hints.js";
 export type { HintType, BehaviorHint } from "./monitoring/behavior-hints.js";
+
+// v6.4.0: Adaptive Cognitive Strategies
+export * from "./strategy";
