@@ -25,6 +25,6 @@
     "onStartup": true
   },
   "contracts": {
-    "tools": []
+    "tools": ["cog_analyze", "cog_evaluate", "cog_status"]
   }
 }
