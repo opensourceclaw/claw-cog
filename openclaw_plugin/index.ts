@@ -1,5 +1,5 @@
 /**
- * claw-cog v6.1.0 — OpenClaw Plugin Entry Point
+ * claw-cog v6.5.0 — OpenClaw Plugin Entry Point
  *
  * Standardized OpenClaw Plugin interface for Cognition Module.
  */
