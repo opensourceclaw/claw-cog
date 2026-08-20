@@ -1,16 +1,14 @@
 #!/usr/bin/env node
 /**
- * claw-cog Bridge Unit & Integration Tests
+ * claw-cog Bridge Unit Tests
  *
- * Tests the ClawCogBridge class:
+ * Tests the TsBridge class (TypeScript core, no Python subprocess):
  * - Module loading
- * - Configuration
- * - getStatus (no process required)
- * - Error handling (call without connection)
- * - Lifecycle (connect/disconnect with real Python bridge)
+ * - Lifecycle (connect/disconnect no-op)
+ * - Core capabilities (status, analysis, reflection, temporal)
  */
 
-const { ClawCogBridge } = require("../dist/bridge.js");
+const { TsBridge } = require("../dist/bridge.js");
 
 const PASS = "\x1b[32m✓\x1b[0m";
 const FAIL = "\x1b[31m✗\x1b[0m";
@@ -32,111 +30,67 @@ function test(name, fn) {
 async function run() {
   console.log("[test] claw-cog Bridge Tests\n");
 
-  // ── Unit Tests (no Python process) ──
   console.log("[Unit] Module & Config:");
-
-  test("module exports ClawCogBridge", () => {
-    if (typeof ClawCogBridge !== "function") throw new Error("not a constructor");
+  test("module exports TsBridge", () => {
+    if (typeof TsBridge !== "function") throw new Error("not a constructor");
   });
 
   test("creates bridge with default config", () => {
-    const bridge = new ClawCogBridge();
-    if (!bridge.config) throw new Error("no config");
-    if (bridge.config.topK !== 5) throw new Error("wrong default topK");
+    const bridge = new TsBridge();
+    if (!bridge.isConnected()) throw new Error("should be connected");
   });
 
   test("creates bridge with custom config", () => {
-    const bridge = new ClawCogBridge({ topK: 10, confidenceThreshold: 0.8 });
-    if (bridge.config.topK !== 10) throw new Error("topK not applied");
-    if (bridge.config.confidenceThreshold !== 0.8) throw new Error("threshold not applied");
+    const bridge = new TsBridge({ gnwtEnabled: true, metaDEnabled: false });
+    if (typeof bridge !== "object") throw new Error("construction failed");
   });
 
-  test("getStatus returns disconnected when not connected", () => {
-    const bridge = new ClawCogBridge();
-    const status = bridge.getStatus();
-    if (status.connected !== false) throw new Error("should be disconnected");
-    if (!status.version) throw new Error("no version");
+  test("isConnected returns true (TS core always ready)", () => {
+    const bridge = new TsBridge();
+    if (bridge.isConnected() !== true) throw new Error("should be true");
   });
 
-  test("getStatus includes enabled modules", () => {
-    const bridge = new ClawCogBridge({ gnwtEnabled: true, metaDEnabled: false });
-    const status = bridge.getStatus();
-    if (!status.modules_loaded.includes("gnwt")) throw new Error("gnwt should be loaded");
-    if (status.modules_loaded.includes("meta_d")) throw new Error("meta_d should not be loaded");
+  console.log("\n[Unit] Core Capabilities:");
+  test("getConsciousnessStatus returns agent state", async () => {
+    const bridge = new TsBridge();
+    const state = await bridge.getConsciousnessStatus();
+    if (state == null) throw new Error("no state returned");
   });
 
-  // ── Error Handling Tests ──
-  console.log("\n[Unit] Error Handling:");
-
-  test("call() rejects when not connected", async () => {
-    const bridge = new ClawCogBridge();
-    try {
-      await bridge.call("test");
-      throw new Error("should have rejected");
-    } catch (e) {
-      if (!e.message.includes("not connected")) throw new Error("wrong error: " + e.message);
-    }
+  test("analyzeConsciousness returns process + metrics", async () => {
+    const bridge = new TsBridge();
+    const result = await bridge.analyzeConsciousness("hello");
+    if (!result.process) throw new Error("no process result");
   });
 
-  test("call() rejects for unknown method", async () => {
-    const bridge = new ClawCogBridge();
-    try {
-      await bridge.getConsciousnessStatus();
-      throw new Error("should have rejected");
-    } catch (e) {
-      if (!e.message.includes("not connected")) throw new Error("wrong error: " + e.message);
-    }
+  test("injectConsciousness returns injected result", async () => {
+    const bridge = new TsBridge();
+    const result = await bridge.injectConsciousness();
+    if (result.injected !== true) throw new Error("not injected");
   });
 
-  test("disconnect on unconnected bridge is safe", () => {
-    const bridge = new ClawCogBridge();
-    bridge.disconnect();
-    if (bridge.getStatus().connected !== false) throw new Error("should remain disconnected");
+  test("getMetaDReport returns report", async () => {
+    const bridge = new TsBridge();
+    const report = await bridge.getMetaDReport();
+    if (report == null) throw new Error("no report");
   });
 
-  // ── Integration Test (with real Python bridge) ──
-  console.log("\n[Integration] Real Bridge:");
-
-  const bridge = new ClawCogBridge({
-    topK: 3,
-    confidenceThreshold: 0.5,
-    gnwtEnabled: false,
-    metaDEnabled: false,
-    temporalEnabled: false,
+  test("getTemporalState returns state", async () => {
+    const bridge = new TsBridge();
+    const state = await bridge.getTemporalState();
+    if (state == null) throw new Error("no state");
   });
 
-  let realBridgeOk = false;
+  console.log("\n[Unit] Lifecycle:");
+  test("connect resolves", async () => {
+    await new TsBridge().connect();
+  });
 
-  try {
-    await Promise.race([
-      bridge.connect(),
-      new Promise((_, reject) => setTimeout(() => reject(new Error("connect timeout")), 10000)),
-    ]);
-    console.log("  " + PASS + " connect");
-    passed++;
-
-    const status = bridge.getStatus();
-    console.log(`  ${PASS} status: connected=${status.connected}`);
-
-    // Try getConsciousnessStatus (may succeed or fail gracefully)
-    try {
-      const cs = await Promise.race([
-        bridge.getConsciousnessStatus(),
-        new Promise((_, reject) => setTimeout(() => reject(new Error("timeout")), 10000)),
-      ]);
-      console.log(`  ${PASS} getConsciousnessStatus returned`);
-      passed++;
-    } catch (e) {
-      console.log(`  ~ getConsciousnessStatus: ${e.message} (acceptable)`);
-    }
-
-    realBridgeOk = true;
-  } catch (e) {
-    console.log(`  ~ Bridge connect: ${e.message} (acceptable — may need Python deps)`);
-  }
-
-  // Cleanup
-  try { bridge.disconnect(); } catch {}
+  test("disconnect on unconnected bridge is safe", async () => {
+    const bridge = new TsBridge();
+    await bridge.disconnect();
+    if (bridge.isConnected() !== true) throw new Error("should remain connected");
+  });
 
   // ── Summary ──
   console.log("\n========================================");
