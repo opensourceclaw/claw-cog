@@ -20,5 +20,5 @@ jobs:
       - working-directory: claw_cog_plugin
         run: |
           npm ci
-          npx tsc --noEmit
+          npm run build
           npm test
