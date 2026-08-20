@@ -1,5 +1,5 @@
 {
-  "name": "claw-cog",
+  "name": "@opensourceclaw/claw-cog",
   "version": "6.5.0",
   "description": "GNWT-based Consciousness Layer for AI agents (TypeScript)",
   "main": "dist/index.js",
@@ -43,6 +43,7 @@
   ],
   "license": "Apache-2.0",
   "publishConfig": {
-    "registry": "https://npm.pkg.github.com"
+    "registry": "https://npm.pkg.github.com",
+    "access": "restricted"
   }
 }
