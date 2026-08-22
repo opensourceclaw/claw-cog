@@ -3,6 +3,10 @@
   "version": "6.5.0",
   "description": "GNWT-based Consciousness Layer for AI agents (TypeScript)",
   "main": "dist/index.js",
+  "exports": {
+    ".": "./dist/index.js",
+    "./pi": "./pi_plugin/index.ts"
+  },
   "bin": {
     "claw-cog": "./dist/cli/index.js"
   },
@@ -30,6 +34,9 @@
     "prettier": "^3.1.0",
     "typescript": "^5.0.0",
     "vitest": "^4.1.6"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-agent-core": "^0.84.2"
   },
   "engines": {
     "node": ">=18.0.0"
