@@ -29,7 +29,7 @@ export interface OpenClawPluginApi {
 
 export class CognitionPlugin {
   readonly id = "claw-cog";
-  readonly version = "6.4.0";
+  readonly version = "6.6.0";
   readonly kind = "cognition";
 
   private capability: ICognitionCapability;
