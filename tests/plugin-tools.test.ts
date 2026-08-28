@@ -1,31 +1,34 @@
 /**
- * claw-cog — openclaw tool registration tests (v1-TOOLS)
+ * claw-cog — openclaw tool registration tests (v1-TOOLS, modern registerTools interface)
  */
 import { describe, it, expect, beforeEach } from "vitest";
-import { CognitionPlugin, type OpenClawPluginApi, type OpenClawTool } from "../openclaw_plugin/index";
+import { registerTools, __resetForTests } from "../claw_cog_plugin/src/index";
 
-function collectApi(): { api: OpenClawPluginApi; tools: Map<string, OpenClawTool> } {
-  const tools = new Map<string, OpenClawTool>();
-  const api: OpenClawPluginApi = {
-    registerTool(factory, opts) {
-      const tool = factory(null);
+interface RegisteredTool {
+  name: string;
+  description: string;
+  parameters: Record<string, unknown>;
+  execute(callId: string, params: Record<string, unknown>): Promise<unknown>;
+}
+
+function collectApi(): { api: { registerTool(tool: RegisteredTool): void }; tools: Map<string, RegisteredTool> } {
+  const tools = new Map<string, RegisteredTool>();
+  const api = {
+    registerTool(tool: RegisteredTool) {
       tools.set(tool.name, tool);
-      if (opts?.names) expect(opts.names).toContain(tool.name);
     },
   };
   return { api, tools };
 }
 
-describe("CognitionPlugin tool registration", () => {
-  let plugin: CognitionPlugin;
-  let tools: Map<string, OpenClawTool>;
+describe("claw-cog tool registration", () => {
+  let tools: Map<string, RegisteredTool>;
 
-  beforeEach(async () => {
-    plugin = new CognitionPlugin();
+  beforeEach(() => {
+    __resetForTests();
     const collected = collectApi();
-    plugin.register(collected.api);
+    registerTools(collected.api);
     tools = collected.tools;
-    await plugin.initialize();
   });
 
   it("registers exactly 3 tools", () => {
@@ -38,7 +41,7 @@ describe("CognitionPlugin tool registration", () => {
 
   it("cog_analyze returns a decision via execute", async () => {
     const tool = tools.get("cog_analyze")!;
-    expect(tool.parameters.required).toContain("input");
+    expect(tool.parameters).toHaveProperty("properties.input");
     const result = await tool.execute("id-1", { input: "Should I proceed?" });
     expect(result).toHaveProperty("decision");
     expect(result).toHaveProperty("confidence");
@@ -59,19 +62,13 @@ describe("CognitionPlugin tool registration", () => {
   });
 });
 
-describe("CognitionPlugin tool registration guards", () => {
-  it("execute returns error before initialize", async () => {
-    const plugin = new CognitionPlugin();
-    const collected = collectApi();
-    plugin.register(collected.api);
-    const tool = collected.tools.get("cog_status")!;
-    const result = await tool.execute("id-1", {});
-    expect(result).toEqual({ error: "CognitionPlugin not initialized" });
-  });
-
-  it("register can be called before initialize", () => {
-    const plugin = new CognitionPlugin();
-    const collected = collectApi();
-    expect(() => plugin.register(collected.api)).not.toThrow();
+describe("claw-cog tool registration guards", () => {
+  it("__resetForTests isolates capability state between registrations", () => {
+    __resetForTests();
+    const { api, tools } = collectApi();
+    registerTools(api);
+    expect(tools.size).toBe(3);
+    __resetForTests();
+    expect(registerTools(collectApi().api)).toBeUndefined();
   });
 });

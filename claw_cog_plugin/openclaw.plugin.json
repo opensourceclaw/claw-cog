@@ -46,12 +46,14 @@
   "activation": {
     "onStartup": true
   },
+  "entry": "./dist/index.js",
   "contracts": {
     "tools": [
-      "claw_cog_status",
-      "claw_cog_analyze",
-      "claw_cog_inject"
+      "cog_analyze",
+      "cog_evaluate",
+      "cog_status"
     ]
   },
-  "kind": "consciousness"
+  "kind": "consciousness",
+  "license": "Apache-2.0"
 }
