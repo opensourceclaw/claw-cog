@@ -34,7 +34,8 @@
     "prettier": "^3.1.0",
     "typescript": "^5.0.0",
     "vitest": "^4.1.6",
-    "@sinclair/typebox": "^0.34.52"
+    "@sinclair/typebox": "^0.34.52",
+    "openclaw": ">=2026.3.28"
   },
   "peerDependencies": {
     "@earendil-works/pi-agent-core": "^0.84.2"
