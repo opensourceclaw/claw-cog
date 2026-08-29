@@ -1,6 +1,6 @@
 {
   "name": "@opensourceclaw/claw-cog",
-  "version": "6.6.0",
+  "version": "6.6.1",
   "description": "GNWT-based Consciousness Layer for AI agents (TypeScript)",
   "main": "dist/index.js",
   "exports": {
