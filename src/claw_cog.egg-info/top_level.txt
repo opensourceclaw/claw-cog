@@ -1,0 +1,13 @@
+assessment
+claw_cog
+claw_cog_legacy
+config
+consciousness
+core
+execution
+governance
+integration
+layers
+modules
+utils
+verification

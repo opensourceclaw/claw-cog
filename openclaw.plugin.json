@@ -1,0 +1,34 @@
+{
+  "id": "claw-cog",
+  "version": "6.6.1",
+  "kind": "cognition",
+  "name": "Claw Cognition Module",
+  "description": "GNWT-based consciousness layer for AI agents with meta-d monitoring and temporal awareness",
+  "author": "OpenClaw Team",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/opensourceclaw/claw-cog"
+  },
+  "capabilities": [
+    "cognition-reason",
+    "cognition-calibrate",
+    "meta-awareness",
+    "temporal-awareness"
+  ],
+  "entry": "./claw_cog_plugin/index.ts",
+  "exports": {
+    ".": "./dist/index.js",
+    "./types": "./src/types.ts"
+  },
+  "activation": {
+    "onStartup": true
+  },
+  "contracts": {
+    "tools": [
+      "cog_analyze",
+      "cog_evaluate",
+      "cog_status"
+    ]
+  }
+}

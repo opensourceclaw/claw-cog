@@ -1,0 +1,1 @@
+/** claw-cog time consciousness */ export class TimeConsciousness { private awake = true; wake(): void { this.awake = true; } sleep(): void { this.awake = false; } isAwake(): boolean { return this.awake; } getTimeContext(): { iso: string; epoch: number } { return { iso: new Date().toISOString(), epoch: Date.now() }; } }
