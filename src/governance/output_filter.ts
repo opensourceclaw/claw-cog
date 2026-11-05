@@ -1,0 +1,1 @@
+/** claw-cog governance guardrails output filter */ export class OutputFilter { filter(output: string): { safe: boolean; filtered: string } { const blocked = [/password[=:]\s*\S+/i, /api_key[=:]\s*\S+/i, /token[=:]\s*\S+/i]; for (const p of blocked) if (p.test(output)) return { safe: false, filtered: "[FILTERED]" }; return { safe: true, filtered: output }; } }

@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+    branches: [main, v2.x, v3.x]
+  pull_request:
+    branches: [main, v2.x, v3.x]
+
+jobs:
+  typescript:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      # claw_cog_plugin/src/bridge.ts imports ../../dist (gitignored); build root first
+      - run: npm ci
+      - run: npm run build
+      - working-directory: claw_cog_plugin
+        run: |
+          npm ci
+          npm run build
+          npm test

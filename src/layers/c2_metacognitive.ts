@@ -1,0 +1,1 @@
+/** claw-cog layers C2 metacognitive */ export class C2MetacognitiveLayer { reflect(output: unknown, confidence: number): { insight: string; adjustedConfidence: number } { return { insight: `Meta-reflection on: ${String(output).slice(0, 50)}`, adjustedConfidence: Math.min(1, confidence * 1.1) }; } }

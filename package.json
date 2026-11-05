@@ -1,0 +1,58 @@
+{
+  "name": "@opensourceclaw/claw-cog",
+  "version": "6.6.1",
+  "description": "GNWT-based Consciousness Layer for AI agents (TypeScript)",
+  "main": "dist/index.js",
+  "exports": {
+    ".": "./dist/index.js",
+    "./pi": "./pi_plugin/index.ts"
+  },
+  "bin": {
+    "claw-cog": "./dist/cli/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run",
+    "lint": "eslint src --ext .ts",
+    "lint:fix": "eslint src --ext .ts --fix",
+    "format": "prettier --write \"src/**/*.ts\"",
+    "format:check": "prettier --check \"src/**/*.ts\""
+  },
+  "dependencies": {
+    "zod": "^3.22.0",
+    "axios": "^1.6.0",
+    "dotenv": "^16.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "@vitest/coverage-v8": "^4.1.9",
+    "eslint": "^8.56.0",
+    "eslint-config-prettier": "^9.0.0",
+    "eslint-plugin-import": "^2.29.0",
+    "prettier": "^3.1.0",
+    "typescript": "^5.0.0",
+    "vitest": "^4.1.6",
+    "@sinclair/typebox": "^0.34.52",
+    "openclaw": ">=2026.3.28"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-agent-core": "^0.84.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "ai",
+    "consciousness",
+    "gnwt",
+    "cognitive-architecture",
+    "agent"
+  ],
+  "license": "Apache-2.0",
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com",
+    "access": "restricted"
+  }
+}

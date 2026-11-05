@@ -1,0 +1,2 @@
+/** claw-cog verification consistency checker */
+export class ConsistencyChecker { check(results: Array<{ output: string; confidence: number }>): { consistent: boolean; variance: number } { if (results.length < 2) return { consistent: true, variance: 0 }; const confidences = results.map((r) => r.confidence); const mean = confidences.reduce((s, c) => s + c, 0) / confidences.length; const variance = confidences.reduce((s, c) => s + (c - mean) ** 2, 0) / confidences.length; return { consistent: variance < 0.1, variance: Math.round(variance * 1000) / 1000 }; } }

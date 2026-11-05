@@ -1,0 +1,127 @@
+/**
+ * claw-cog OpenClaw Plugin (modern definePluginEntry interface)
+ * GNWT-based consciousness layer with meta-d' monitoring and temporal awareness.
+ */
+
+import { Type } from "@sinclair/typebox";
+import { definePluginEntry } from "openclaw/plugin-sdk/plugin-entry";
+import { TsBridge, type ClawCogConfig } from "./bridge";
+import { CognitionCapabilityAdapter } from "../../dist/capabilities/CognitionCapabilityAdapter.js";
+import type { ICognitionCapability } from "../../dist/capabilities/ICognitionCapability.js";
+
+// Lazy shared capability instance, used by the tool executors.
+let capability: ICognitionCapability | null = null;
+function getCapability(): ICognitionCapability {
+  if (!capability) capability = new CognitionCapabilityAdapter();
+  return capability;
+}
+
+/**
+ * Test-only: reset the shared capability singleton so each test starts clean.
+ */
+export function __resetForTests(): void {
+  capability = null;
+}
+
+/**
+ * Registers the cognition tools on the given plugin API.
+ * Extracted so tests can drive registration with a mock API.
+ */
+export function registerTools(api: { registerTool(tool: Record<string, unknown>): void }): void {
+  api.registerTool({
+    name: "cog_analyze",
+    description: "Analyze a decision input through the cognition layer",
+    parameters: Type.Object({
+      input: Type.String({ description: "Decision input text" }),
+    }),
+    async execute(_id: string, params: { input: string }) {
+      return getCapability().decide(params.input);
+    },
+  });
+
+  api.registerTool({
+    name: "cog_evaluate",
+    description: "Evaluate output quality (A/B assessment)",
+    parameters: Type.Object({
+      output: Type.String({ description: "Output to assess" }),
+    }),
+    async execute(_id: string, params: { output: string }) {
+      return getCapability().assess(params.output);
+    },
+  });
+
+  api.registerTool({
+    name: "cog_status",
+    description: "Get current cognitive state (meta-d report)",
+    parameters: Type.Object({}),
+    async execute() {
+      return getCapability().getMetaD();
+    },
+  });
+}
+
+export default definePluginEntry({
+  id: "claw-cog",
+  name: "ClawCog Consciousness Layer",
+  description:
+    "GNWT-based consciousness layer for AI agents with meta-d' monitoring and temporal awareness",
+
+  register(api: any) {
+    const config: ClawCogConfig = api.pluginConfig || {};
+
+    // ── Bridge Service ────────────────────────────────────────────────────────
+    const bridge = new TsBridge(config);
+
+    api.registerService({
+      id: "claw-cog",
+      start: async () => {
+        await bridge.connect();
+      },
+      stop: async () => {
+        bridge.disconnect();
+      },
+    });
+
+    // ── Session Start Hook: inject consciousness context ──────────────────────
+    api.on("before_agent_start", async (_event: any, _ctx: any) => {
+      try {
+        const state = await bridge.getConsciousnessStatus();
+        const inject = await bridge.injectConsciousness();
+        const report = await bridge.getMetaDReport();
+
+        if (inject.injected && inject.context) {
+          return {
+            inject: [
+              {
+                role: "system" as const,
+                content: inject.context,
+              },
+            ],
+          };
+        }
+      } catch (err) {
+        api.logger?.warn?.(`[claw-cog] before_agent_start failed: ${err}`);
+      }
+      return { inject: [] };
+    });
+
+    // ── Post Tool Use Hook: consciousness analysis ────────────────────────────
+    api.on("agent_end", async (_event: any, ctx: any) => {
+      try {
+        const state = await bridge.getConsciousnessStatus();
+        const report = await bridge.getMetaDReport();
+
+        if (ctx?.sessionKey) {
+          api.logger?.info?.(
+            `[claw-cog] Session ${ctx.sessionKey}: meta-d'=${report.metaDPrime?.toFixed(3)}, confidence=${state.confidenceThreshold?.toFixed(2)}`
+          );
+        }
+      } catch (err) {
+        api.logger?.warn?.(`[claw-cog] agent_end failed: ${err}`);
+      }
+    });
+
+    // ── Tools ──────────────────────────────────────────────────────────────────
+    registerTools(api);
+  },
+});
