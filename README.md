@@ -234,32 +234,87 @@ npm run build
 
 ## Usage
 
-### Capability face (OpenClaw Runtime)
+### Basic API
 
 ```typescript
-import { CognitionCapabilityAdapter } from '@opensourceclaw/claw-cog';
+import {
+  CognitionCapabilityAdapter,
+  Calibrator,
+  GlobalWorkspace,
+  cogState,
+} from '@opensourceclaw/claw-cog';
 
-const cog = new CognitionCapabilityAdapter();
+// The capability face wraps the cognition pipeline for the runtime:
+// → DecisionResult (level + confidence + metacognitive assessment)
 const decision = await cog.analyze({ input: 'Ship v7.8.1 to production?' });
-// → DecisionResult with confidence + metacognitive assessment
+
+// Batch inference with status introspection: infer / batchInfer / getStatus
+const status = await cog.getStatus();
+
+// Expose calibrated confidence (not self-reported): ConfidenceExposer
 ```
 
-### Cognitive state
+Cognition results travel outside the component through the family `EvaluationResult` contract (vendored — see claw-eva `docs/evaluation-contract.md`).
+
+### Cognitive Load Monitoring
 
 ```typescript
-import { StateSnapshot, cogState } from '@opensourceclaw/claw-cog';
+import { LoadEstimator, LoadThreshold } from '@opensourceclaw/claw-cog';
 
-const snapshot = StateSnapshot.capture(agentState);
-// → CognitiveSnapshot (C0/C1/C2 + meta-d') for history and trend export
+// Real-time load estimation from C0/C1/C2 (attention, memory pressure,
+// task complexity, metacognitive) with configurable weights (v6.3.0)
+const estimator = new LoadEstimator({ weights: { attention: 0.4 } });
+
+// 3-level threshold detection (normal/warning/overload) with AlertEvent
+// generation on level transitions
+const threshold = new LoadThreshold();
 ```
+
+### A/B Strategy Evaluation
+
+```typescript
+import { ABEvaluator, DecisionTracker } from '@opensourceclaw/claw-cog';
+
+// A/B comparison engine for strategy paths — control vs treatment (v6.5.0)
+const ab = new ABEvaluator();
+
+// Decision quality tracking with outcome scoring
+const tracker = new DecisionTracker();
+```
+
+### OpenClaw Integration
+
+claw-cog integrates with OpenClaw as a **standalone (slot-less) plugin** — the three `cog_*` tools register at gateway startup via `activation.onStartup`:
+
+```bash
+openclaw plugins install <claw-cog.tgz-or-dir> --force --accept-capabilities
+```
+
+If your config uses the exclusive `plugins.allow` list, the id to list is `claw-cog` (the manifest id):
+
+```json
+{
+  "plugins": {
+    "allow": ["claw-cog"]
+  }
+}
+```
+
+Note: memory slot functionality is provided by claw-mem; context engine functionality is provided by claw-ctx.
 
 ---
 
 ## Testing
 
 ```bash
-# Run the TypeScript test suite (vitest, 33 test files)
+# Run all tests (vitest, 33 test files)
 npm test
+
+# Type check
+npm run typecheck
+
+# Lint
+npm run lint
 ```
 
 ---
@@ -268,17 +323,76 @@ npm test
 
 We welcome contributions from the community!
 
+### How to Contribute
+
 1. **Fork** the repository
 2. **Create** a feature branch (`git checkout -b feature/amazing-feature`)
 3. **Commit** your changes (`git commit -m 'Add amazing feature'`)
 4. **Push** to the branch (`git push origin feature/amazing-feature`)
 5. **Open** a Pull Request
 
+### Community channels
+
+- **GitHub Issues**: Report bugs and request features
+- **Discussions**: Ask questions and share ideas
+
+### Development Setup
+
+```bash
+# Clone and setup
+git clone https://github.com/opensourceclaw/claw-cog.git
+cd claw-cog
+
+# Install dependencies
+npm install
+
+# Run development tests
+npm test
+
+# Build for production
+npm run build
+```
+
+---
+
+We welcome contributions! See [CONTRIBUTING.md](./CONTRIBUTING.md) for development setup, coding standards, and PR guidelines.
+
 ---
 
 ## License
 
-Apache License 2.0 — see [LICENSE](LICENSE) for details.
+claw-cog is licensed under the **Apache License 2.0**.
+
+```
+Copyright 2026 OpenSourceClaw Contributors
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+```
+
+### Why Apache 2.0?
+
+- **Permissive**: Allows commercial use and modifications
+- **Safe**: Provides patent protections for contributors
+- **Compatible**: Works well with other open source licenses
+- **Industry Standard**: Used by Google, IBM, and other major projects
+
+---
+
+## Support
+
+- **Issue Tracker**: [github.com/opensourceclaw/claw-cog/issues](https://github.com/opensourceclaw/claw-cog/issues)
+- **Discussions**: [github.com/opensourceclaw/claw-cog/discussions](https://github.com/opensourceclaw/claw-cog/discussions)
+
 
 ---
 
