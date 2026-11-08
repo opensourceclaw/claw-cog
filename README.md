@@ -2,29 +2,175 @@
 
 <div align="center">
 
+**Cognition Module for AI Agent**
+
+*Global Workspace · C0-C1-C2 Architecture · Metacognitive Assessment*
+
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
-[![Python](https://img.shields.io/badge/Python-3.10%2B-brightgreen.svg)](https://www.python.org/)
-[![Version](https://img.shields.io/badge/Version-5.2.0-blue.svg)](https://github.com/opensourceclaw/claw-cog)
-
-**AI Consciousness Component for AI Agent**
-
-**Taxonomy Note.** claw-cog is a **cross-layer research component**: the GNWT global workspace has no single home in engineering-plane taxonomies of agent harnesses (e.g. the ETCLOVG seven-layer taxonomy). Its workspace face is adjacent to the Context layer (attention / context selection); its metacognitive-assessment face is adjacent to the Verification layer (judgement output). Both faces are first-class research surfaces, deliberately kept out of the production context engine (claw-ctx) to keep change cadences independent. See the family ETCLOVG mapping analysis (devclaw docs, 2026-09-20) for the classification rationale. Assessment outputs travel outside the component via the family `EvaluationResult` contract (vendored, see claw-eva `docs/evaluation-contract.md`).
-
-Global Workspace · C0-C1-C2 Architecture · Metacognitive Assessment
+[![Version](https://img.shields.io/badge/Version-6.6.1-blue.svg)](https://github.com/opensourceclaw/claw-cog/releases/tag/v6.6.1)
+[![Node](https://img.shields.io/badge/Node-%3E%3D18-brightgreen.svg)](https://nodejs.org/)
 
 </div>
 
 ---
 
-## Overview
+## Taxonomy Note
 
-**claw-cog** is the **Consciousness Layer** of OpenClaw, implementing AI consciousness capabilities based on established cognitive neuroscience theories:
+claw-cog is a **cross-layer research component**: the GNWT global workspace has no single home in engineering-plane taxonomies of agent harnesses (e.g. the ETCLOVG seven-layer taxonomy). Its workspace face is adjacent to the Context layer (attention / context selection); its metacognitive-assessment face is adjacent to the Verification layer (judgement output). Both faces are first-class research surfaces, deliberately kept out of the production context engine (claw-ctx) to keep change cadences independent. See the family ETCLOVG mapping analysis (devclaw docs, 2026-09-20) for the classification rationale. Assessment outputs travel outside the component via the family `EvaluationResult` contract (vendored, see claw-eva `docs/evaluation-contract.md`).
+
+## Project Overview
+
+**claw-cog** is the **Cognition Module** of OpenClaw, implementing agent consciousness capabilities based on established cognitive neuroscience theories:
 
 - **Global Workspace Theory** (GNWT) — Baars, Dehaene
 - **C0-C1-C2 Layered Architecture** — Dehaene et al.
 - **meta-d' Metacognition** — Maniscalco & Lau
 
 It builds on [claw-mem](https://github.com/opensourceclaw/claw-mem) (memory) and [claw-rl](https://github.com/opensourceclaw/claw-rl) (learning), together forming **Digital Consciousness**.
+
+### Core Features
+
+| Feature | Description |
+|---------|-------------|
+| **GNWT Global Workspace** | Subscriber broadcast + integration across C0/C1/C2 layers |
+| **C0-C1-C2 Pipeline** | Unconscious pattern matching → conscious access → metacognitive assessment |
+| **meta-d' Metacognition** | Maniscalco & Lau sensitivity metrics with confidence calibration |
+| **Cognitive Load Monitoring** | Real-time load estimation with 3-level threshold alerts (v6.3.0) |
+| **A/B Strategy Evaluation** | ABEvaluator control-vs-treatment comparison + DecisionTracker outcome scoring (v6.5.0) |
+| **State Visualization** | Cognitive state snapshots, history tracking and trend export (v6.2.0) |
+| **TypeScript Native** | Direct TS bridge since v5.12.0 — no subprocess, runs in-process |
+| **Plugin Surfaces** | OpenClaw plugin (3 `cog_*` tools) + pi agent adapter (3 cognitive tools) |
+
+### Why claw-cog?
+
+Agent stacks usually fake self-awareness with a prompt that says "reflect on your answer". claw-cog implements the real cognitive-science machinery instead:
+
+- **Theory-Grounded**: Every layer maps to a published indicator property (GWT / RPT / HOT / AST / PP) — not a metaphor
+- **Measurable**: meta-d' / M-ratio metacognition metrics are computed from actual calibration data, not self-reported
+- **Composable**: The workspace broadcasts to any subscriber; claw-mem and claw-rl are peers, not dependencies baked into the loop
+- **Governed**: Cognition outputs flow through the family `EvaluationResult` contract, and the module itself is subject to claw-gov
+
+---
+
+## Competitive Analysis
+
+We compare claw-cog against the most common self-monitoring approaches in agent frameworks: **Reflexion-style reflection loops**, **ad-hoc confidence prompting**, and **memory-based self-models** (e.g. LangChain memory summarizers).
+
+Note: these approaches are prompt/engineering patterns; claw-cog is a dedicated cognition runtime. The comparison highlights where a theory-grounded runtime differs from prompt patterns.
+
+### Comprehensive Comparison
+
+| Dimension | claw-cog | Reflexion loops | Confidence prompting | Memory self-models |
+|----------|-----------|-----------------|----------------------|---------------------|
+| Self-monitoring | C2 metacognitive layer with meta-d' metrics | Verbal self-critique | "How confident are you?" | Summarized self-facts |
+| Attention model | GNWT global workspace broadcast | None | None | Retrieval weighting |
+| Calibration | Measured (meta-d', M-ratio) | Self-reported | Self-reported | Not measured |
+| Load awareness | LoadEstimator + threshold alerts | None | None | None |
+| Decision A/B testing | ABEvaluator + DecisionTracker | Occasionally hand-rolled | None | None |
+| Latency overhead | In-process TS (sub-ms per stage) | Extra LLM calls per loop | +1 LLM call | Retrieval calls |
+| Theory grounding | Published indicator properties | Heuristic | Heuristic | Heuristic |
+
+### When to Choose Which
+
+| Use Case | Recommended |
+|----------|-------------|
+| OpenClaw agents needing calibrated confidence | claw-cog |
+| Cognitive overload detection and alerting | claw-cog |
+| Quick verbal self-review on a budget | Reflexion-style loops |
+| One-off output quality judgment | Confidence prompting |
+| Long-term self-consistency from conversation history | Memory self-models |
+
+### Summary
+
+Reflection patterns approximate the *output* of metacognition with extra prompts; claw-cog implements the *machinery* — workspace, layers, calibration, load — and exposes it as measurable state.
+
+---
+
+## Milestones and Progress
+
+| Version | Date | Theme | Status |
+|---------|------|-------|--------|
+| v6.6.1 | 2026-08 | Patch release on the pi-adapter line | Current |
+| v6.6.0 | 2026-08-22 | pi agent adapter (`pi_plugin/`, 3 cognitive tools) | |
+| v6.5.0 | 2026-08-11 | ABEvaluator (strategy A/B) + DecisionTracker (outcome scoring) | |
+| v6.4.0 | 2026-08-11 | Maintenance release | |
+| v6.3.0 | 2026-08-10 | LoadEstimator + LoadThreshold (cognitive load monitoring) | |
+| v6.2.0 | 2026-08-09 | StateSnapshot / StateHistory (cognitive state visualization) | |
+| v6.1.0 | 2026-08-01 | `IInferenceCapability` for OpenClaw Runtime | |
+| v5.12.0 | 2026-07-31 | TypeScript migration complete (Python runtime archived) | |
+| v5.2.0 | 2026-06-02 | Internal maintenance update | |
+| v3.1.0 | 2026-05-24 | Indicator properties: GWT / RPT / HOT / AST | |
+| v3.0.0 | 2026-05-24 | C0-C1-C2 layered architecture | |
+| v1.0.0rc2 | 2026-05-13 | First public candidate (Python era) | |
+
+### Upcoming
+
+- devclaw `before_tool_call` hook wiring (family governance integration, alongside claw-gov)
+- Perceptual Presence (PP) indicator — the last of the Butlin et al. set (v4.0.0 line)
+
+---
+
+## Installation
+
+### Prerequisites
+
+- **Node.js**: 18 or higher
+- **npm**: Latest version
+- Optional peer: `@earendil-works/pi-agent-core >= 0.84.2` (pi adapter only)
+
+### Quick Install
+
+```bash
+# Clone the repository
+git clone https://github.com/opensourceclaw/claw-cog.git
+cd claw-cog
+
+# Install dependencies
+npm install
+
+# Build the project
+npm run build
+```
+
+### As OpenClaw Plugin
+
+**The plugin entry (`openclaw.plugin.json` → `./claw_cog_plugin/index.ts`) points at the built plugin wrapper — run the root build first. A bare git clone without a build cannot be loaded.**
+
+`activation.onStartup: true` makes the plugin load at gateway startup; the three cognition tools in `contracts.tools` register automatically.
+
+The plugin **id** is `claw-cog`. The sanctioned enable path is the plugin CLI, which writes `plugins.entries.claw-cog.enabled: true` for you:
+
+```bash
+openclaw plugins install <claw-cog.tgz-or-dir> --force --accept-capabilities
+```
+
+If your config uses the exclusive `plugins.allow` list, the id to list is `claw-cog`:
+
+```json
+{
+  "plugins": {
+    "allow": ["claw-cog"]
+  }
+}
+```
+
+Note: claw-cog is a **standalone (slot-less) plugin**. Slot keys (`plugins.slots.`) only exist for `memory` (claw-mem) and `contextEngine` (claw-ctx) — claw-cog is enabled by id instead. The Python runtime is archived (`archive/`); the TypeScript bridge replaces it since v5.12.0.
+
+### As Pi Agent Plugin
+
+claw-cog also ships a **pi agent** adapter (`pi_plugin/`, since v6.6.0). Three cognitive tools are wrapped as pi agent `AgentTool` definitions with TypeBox schemas.
+
+- **Peer dependency**: `@earendil-works/pi-agent-core >= 0.84.2`.
+
+### Verify Installation
+
+```bash
+# Run the test suite (vitest, 33 test files)
+npm test
+
+# Build for production
+npm run build
+```
 
 ---
 
@@ -57,72 +203,13 @@ It builds on [claw-mem](https://github.com/opensourceclaw/claw-mem) (memory) and
 
 **Indicator Properties** (Butlin et al.):
 
-| Theory | Indicator | v3.1.0 |
+| Theory | Indicator | Status |
 |--------|-----------|:------:|
 | GWT | Global Workspace Theory | ✅ |
 | RPT | Recurrent Processing Theory | ✅ |
 | HOT | Higher-Order Thought Theory | ✅ |
 | AST | Attention Schema Theory | ✅ |
-| PP | Perceptual Presence | v4.0.0 |
-
----
-
-## Installation
-
-```bash
-pip install git+https://github.com/opensourceclaw/claw-cog.git
-
-# With dev dependencies (testing, linting, benchmarking)
-pip install "git+https://github.com/opensourceclaw/claw-cog.git[dev]"
-```
-
-**Requirements**: Python ≥ 3.10, [claw-mem](https://github.com/opensourceclaw/claw-mem) ≥ 2.8.0
-
----
-
-## Quick Start
-
-```python
-from claw_cog import ConsciousAgent
-
-# Create an agent (C2 metacognition enabled by default)
-agent = ConsciousAgent()
-
-# Process input through consciousness layers
-result = agent.process("What is the current project status?")
-print(f"Output: {result.output}")
-print(f"Confidence: {result.confidence:.2f}")
-print(f"Level: {result.level.name}")
-
-# Check consciousness indicator properties
-indicators = agent.get_indicator_properties()
-# → {"GWT": True, "RPT": True, "HOT": True, "PP": False, "AST": True}
-
-# Assess metacognitive ability (needs 10+ processing rounds)
-metrics = agent.assess_metacognition()
-print(f"meta-d': {metrics['meta_d_prime']}")
-print(f"M-ratio: {metrics['m_ratio']}")
-```
-
-**Custom Configuration**:
-
-```python
-from claw_cog import Config, ConsciousAgent
-
-config = Config(
-    c2_enabled=True,
-    c0_pattern_threshold=0.6,
-    workspace_max_subscribers=20,
-)
-agent = ConsciousAgent(config=config)
-```
-
-**Without C2** (lighter, no metacognition):
-
-```python
-agent = ConsciousAgent(enable_c2=False)
-# HOT indicator will be False
-```
+| PP | Perceptual Presence | planned |
 
 ---
 
@@ -130,34 +217,62 @@ agent = ConsciousAgent(enable_c2=False)
 
 | Component | Description |
 |-----------|-------------|
-| `ConsciousAgent` | Main entry point — orchestrates the full pipeline |
 | `GlobalWorkspace` | GNWT implementation — subscriber broadcast + integration |
-| `LayerManager` | Manages C0/C1/C2 layers and feedback loops |
-| `C0Unconscious` | Fast pattern matching, auto responses, primal impressions |
-| `C1Conscious` | Memory retrieval, integration, decision making |
-| `C2Metacognitive` | Self-monitoring, confidence assessment, competence awareness |
-| `MetacognitiveAssessment` | meta-d' framework for metacognitive evaluation |
-| `ClawMemBridge` | Memory integration bridge to claw-mem |
-| `ConfigurationError` | Configuration validation error |
-| `ClawCogError` | Base exception for all claw-cog errors |
+| `CognitionCapabilityAdapter` | Main OpenClaw capability face (`ICognitionCapability`) |
+| `InferenceCapabilityAdapter` | infer / batchInfer / status for the Runtime (`IInferenceCapability`) |
+| `Calibrator` | meta-d' confidence calibration |
+| `VerificationOrchestrator` | Metacognitive verification pipeline |
+| `ConfidenceExposer` | Exposes calibrated confidence to consumers |
+| `CogExecutor` / `ExecutionRollback` | Governed execution with rollback |
+| `PolicyEnforcer` / `InputFilter` | Governance guardrails at the cognition boundary |
+| `LoadEstimator` / `LoadThreshold` | Cognitive load estimation and alerting (v6.3.0) |
+| `ABEvaluator` / `DecisionTracker` | Strategy A/B evaluation and decision quality tracking (v6.5.0) |
+| `StateSnapshot` / `StateHistory` / `StatePublisher` | Cognitive state visualization (v6.2.0) |
+| `cogState` | Cog state tool input/output types |
 
 ---
 
-## Development
+## Usage
 
-```bash
-# Run tests
-pytest                                 # All tests
-pytest tests/ -m "not benchmark"       # Skip benchmarks
+### Capability face (OpenClaw Runtime)
 
-# Benchmark
-pytest tests/benchmarks/ -v            # Performance tests
+```typescript
+import { CognitionCapabilityAdapter } from '@opensourceclaw/claw-cog';
 
-# Coverage
-pytest --cov=claw_cog --cov-report=html
+const cog = new CognitionCapabilityAdapter();
+const decision = await cog.analyze({ input: 'Ship v7.8.1 to production?' });
+// → DecisionResult with confidence + metacognitive assessment
 ```
 
-**Current Status**: RC (v1.0.0-rc.2) — 200+ tests, 89% coverage, API frozen
+### Cognitive state
+
+```typescript
+import { StateSnapshot, cogState } from '@opensourceclaw/claw-cog';
+
+const snapshot = StateSnapshot.capture(agentState);
+// → CognitiveSnapshot (C0/C1/C2 + meta-d') for history and trend export
+```
+
+---
+
+## Testing
+
+```bash
+# Run the TypeScript test suite (vitest, 33 test files)
+npm test
+```
+
+---
+
+## Contributing
+
+We welcome contributions from the community!
+
+1. **Fork** the repository
+2. **Create** a feature branch (`git checkout -b feature/amazing-feature`)
+3. **Commit** your changes (`git commit -m 'Add amazing feature'`)
+4. **Push** to the branch (`git push origin feature/amazing-feature`)
+5. **Open** a Pull Request
 
 ---
 
