@@ -21,6 +21,15 @@
     ".": "./dist/index.js",
     "./types": "./src/types.ts"
   },
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "enabled": {
+        "type": "boolean",
+        "default": true
+      }
+    }
+  },
   "activation": {
     "onStartup": true
   },
