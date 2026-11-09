@@ -36,7 +36,7 @@ claw-cog v5.12.0 迭代目标：Python 测试文件 ≤10 个
 
 ## 项目位置
 
-`/Users/liantian/workspace/osprojects/claw-cog/`
+`/Users/petercheng/workspace/osprojects/claw-cog/`
 
 ---
 

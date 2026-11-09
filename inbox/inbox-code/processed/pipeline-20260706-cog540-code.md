@@ -16,7 +16,7 @@
 **项目**: claw-cog (AI Consciousness Component)
 **当前版本**: v5.8.0
 **目标版本**: v5.4.0
-**项目位置**: `/Users/liantian/workspace/osprojects/claw-cog/`
+**项目位置**: `/Users/petercheng/workspace/osprojects/claw-cog/`
 
 **迭代目标**: 实现任务类型检测增强功能
 
@@ -118,4 +118,4 @@ src/modules/task-type/
 
 ## 相关文档
 
-- `/Users/liantian/workspace/osprojects/claw-cog/docs/roadmaps/ITERATION_PLAN_v5.4.0.md`
+- `/Users/petercheng/workspace/osprojects/claw-cog/docs/roadmaps/ITERATION_PLAN_v5.4.0.md`

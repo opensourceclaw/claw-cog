@@ -15,7 +15,7 @@
 
 **项目**: claw-cog (AI Consciousness Component)
 **目标版本**: v5.4.0
-**项目位置**: `/Users/liantian/workspace/osprojects/claw-cog/`
+**项目位置**: `/Users/petercheng/workspace/osprojects/claw-cog/`
 
 **开发阶段**: Jarvis 已完成代码实现
 

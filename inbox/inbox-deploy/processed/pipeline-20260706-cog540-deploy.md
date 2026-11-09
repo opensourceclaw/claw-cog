@@ -15,7 +15,7 @@
 
 **项目**: claw-cog (AI Consciousness Component)
 **目标版本**: v5.4.0
-**项目位置**: `/Users/liantian/workspace/osprojects/claw-cog/`
+**项目位置**: `/Users/petercheng/workspace/osprojects/claw-cog/`
 
 **测试阶段**: Edith 独立验收已通过
 
