@@ -12,7 +12,7 @@
 
 claw-cog v5.12.0 迭代目标是将 Python 测试迁移到 TypeScript。当前有 56 个 Python 测试文件需要迁移。
 
-项目路径: `/Users/liantian/workspace/osprojects/claw-cog/`
+项目路径: `/Users/petercheng/workspace/osprojects/claw-cog/`
 
 ---
 
@@ -97,5 +97,5 @@ describe('ConsciousAgent', () => {
 
 ## 项目位置
 
-`/Users/liantian/workspace/osprojects/claw-cog/`
+`/Users/petercheng/workspace/osprojects/claw-cog/`
 

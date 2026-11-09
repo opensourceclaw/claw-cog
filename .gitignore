@@ -11,3 +11,6 @@ htmlcov/
 # Inbox ack/temp files
 inbox/inbox-test/ack/
 inbox/inbox-results/-ack.md
+
+# coverage reports (linguist: keep TS dominant)
+coverage/

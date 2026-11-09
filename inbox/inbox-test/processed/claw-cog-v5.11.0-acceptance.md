@@ -6,7 +6,7 @@
 **Priority**: High
 **Version**: v5.11.0
 **Project**: claw-cog
-**Project Location**: /Users/liantian/workspace/osprojects/claw-cog
+**Project Location**: /Users/petercheng/workspace/osprojects/claw-cog
 
 ---
 
@@ -54,4 +54,4 @@ claw-cog v5.11.0 代码质量改进已完成，包含：
 
 ## Project Location
 
-`/Users/liantian/workspace/osprojects/claw-cog`
+`/Users/petercheng/workspace/osprojects/claw-cog`
