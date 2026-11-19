@@ -3,6 +3,14 @@
   "version": "6.6.1",
   "description": "GNWT-based Consciousness Layer for AI agents (TypeScript)",
   "main": "dist/index.js",
+  "openclaw": {
+    "extensions": [
+      "./claw_cog_plugin/index.ts"
+    ],
+    "compat": {
+      "pluginApi": ">=2026.3.28"
+    }
+  },
   "exports": {
     ".": "./dist/index.js",
     "./pi": "./pi_plugin/index.ts"
