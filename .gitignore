@@ -14,3 +14,6 @@ inbox/inbox-results/-ack.md
 
 # coverage reports (linguist: keep TS dominant)
 coverage/
+
+# claw-mem index cache (generated, never committed)
+claw_cog_plugin/.claw-mem-index/

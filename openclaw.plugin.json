@@ -16,9 +16,9 @@
     "meta-awareness",
     "temporal-awareness"
   ],
-  "entry": "./claw_cog_plugin/index.ts",
+  "entry": "./claw_cog_plugin/dist/index.js",
   "exports": {
-    ".": "./dist/index.js",
+    ".": "./claw_cog_plugin/dist/index.js",
     "./types": "./src/types.ts"
   },
   "configSchema": {

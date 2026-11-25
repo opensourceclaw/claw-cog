@@ -5,7 +5,7 @@
   "main": "dist/index.js",
   "openclaw": {
     "extensions": [
-      "./claw_cog_plugin/index.ts"
+      "./claw_cog_plugin/dist/index.js"
     ],
     "compat": {
       "pluginApi": ">=2026.3.28"

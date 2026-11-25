@@ -5,7 +5,7 @@
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "scripts": {
-    "build": "tsc && cp openclaw.plugin.json dist/",
+    "build": "tsc",
     "test": "node test/test_bridge.js",
     "typecheck": "tsc --noEmit"
   },
@@ -37,10 +37,5 @@
   "bugs": {
     "url": "https://github.com/opensourceclaw/claw-cog/issues"
   },
-  "homepage": "https://github.com/opensourceclaw/claw-cog#readme",
-  "openclaw": {
-    "extensions": [
-      "./dist/index.js"
-    ]
-  }
+  "homepage": "https://github.com/opensourceclaw/claw-cog#readme"
 }
