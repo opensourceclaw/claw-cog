@@ -9,6 +9,21 @@ import { TsBridge, type ClawCogConfig } from "./bridge";
 import { CognitionCapabilityAdapter } from "../../dist/capabilities/CognitionCapabilityAdapter.js";
 import type { ICognitionCapability } from "../../dist/capabilities/ICognitionCapability.js";
 
+/**
+ * OpenClaw 2026.11.5 validates every plugin tool result as MCP content blocks:
+ * `result.content` MUST be an array. `definePluginEntry` does not wrap raw
+ * values, so an execute() that returns a bare object is dropped by the
+ * marshaller and the session sees `content: undefined`. Every execute() path
+ * must return this envelope (same contract as claw-mem's `toToolResult()`).
+ */
+export function toToolResult(payload: unknown): {
+  content: Array<{ type: "text"; text: string }>;
+} {
+  return {
+    content: [{ type: "text", text: JSON.stringify(payload ?? {}) }],
+  };
+}
+
 // Lazy shared capability instance, used by the tool executors.
 let capability: ICognitionCapability | null = null;
 function getCapability(): ICognitionCapability {
@@ -35,7 +50,7 @@ export function registerTools(api: { registerTool(tool: Record<string, unknown>)
       input: Type.String({ description: "Decision input text" }),
     }),
     async execute(_id: string, params: { input: string }) {
-      return getCapability().decide(params.input);
+      return toToolResult(await getCapability().decide(params.input));
     },
   });
 
@@ -46,7 +61,7 @@ export function registerTools(api: { registerTool(tool: Record<string, unknown>)
       output: Type.String({ description: "Output to assess" }),
     }),
     async execute(_id: string, params: { output: string }) {
-      return getCapability().assess(params.output);
+      return toToolResult(await getCapability().assess(params.output));
     },
   });
 
@@ -55,7 +70,7 @@ export function registerTools(api: { registerTool(tool: Record<string, unknown>)
     description: "Get current cognitive state (meta-d report)",
     parameters: Type.Object({}),
     async execute() {
-      return getCapability().getMetaD();
+      return toToolResult(await getCapability().getMetaD());
     },
   });
 }
