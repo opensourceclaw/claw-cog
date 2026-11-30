@@ -19,12 +19,13 @@
     "claw-cog": "./dist/cli/index.js"
   },
   "scripts": {
-    "build": "tsc",
+    "build": "tsc && npm --prefix claw_cog_plugin run build",
     "test": "vitest run",
     "lint": "eslint src --ext .ts",
     "lint:fix": "eslint src --ext .ts --fix",
     "format": "prettier --write \"src/**/*.ts\"",
-    "format:check": "prettier --check \"src/**/*.ts\""
+    "format:check": "prettier --check \"src/**/*.ts\"",
+    "postinstall": "npm --prefix claw_cog_plugin install --no-audit --no-fund"
   },
   "dependencies": {
     "zod": "^3.22.0",
