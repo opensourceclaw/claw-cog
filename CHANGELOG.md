@@ -4,6 +4,17 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
+## [7.0.0] - 2026-11-30
+
+### Changed — breaking
+
+- **zod `^3.22.0` → `^4.6.6`** (resolved 4.6.7). This clears the zod high advisory
+  (constrained-collection memory exhaustion) inherited by consumers such as
+  `@opensourceclaw/claw-rsi`. claw-cog does not import zod directly in its source; the
+  upgrade is dependency-surface only. Consumers that pinned a zod 3 peer alongside
+  claw-cog must move to zod 4.
+- Full suite remains green: 39 files / 314 tests.
+
 ## [6.6.0] - 2026-08-22
 
 ### Added
