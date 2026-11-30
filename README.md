@@ -7,7 +7,7 @@
 *Global Workspace · C0-C1-C2 Architecture · Metacognitive Assessment*
 
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
-[![Version](https://img.shields.io/badge/Version-6.6.1-blue.svg)](https://github.com/opensourceclaw/claw-cog/releases/tag/v6.6.1)
+[![Version](https://img.shields.io/badge/Version-7.0.0-blue.svg)](https://github.com/opensourceclaw/claw-cog/releases/tag/v7.0.0)
 [![Node](https://img.shields.io/badge/Node-%3E%3D18-brightgreen.svg)](https://nodejs.org/)
 
 </div>
@@ -90,7 +90,8 @@ Reflection patterns approximate the *output* of metacognition with extra prompts
 
 | Version | Date | Theme | Status |
 |---------|------|-------|--------|
-| v6.6.1 | 2026-08 | Patch release on the pi-adapter line | Current |
+| v7.0.0 | 2026-11-30 | Security: zod 4.6.6+ (clears the inherited zod advisory) | Current |
+| v6.6.1 | 2026-08 | Patch release on the pi-adapter line | |
 | v6.6.0 | 2026-08-22 | pi agent adapter (`pi_plugin/`, 3 cognitive tools) | |
 | v6.5.0 | 2026-08-11 | ABEvaluator (strategy A/B) + DecisionTracker (outcome scoring) | |
 | v6.4.0 | 2026-08-11 | Maintenance release | |
