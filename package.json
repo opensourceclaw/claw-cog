@@ -1,6 +1,6 @@
 {
   "name": "@opensourceclaw/claw-cog",
-  "version": "6.6.1",
+  "version": "7.0.0",
   "description": "GNWT-based Consciousness Layer for AI agents (TypeScript)",
   "main": "dist/index.js",
   "openclaw": {
@@ -28,7 +28,7 @@
     "postinstall": "npm --prefix claw_cog_plugin install --no-audit --no-fund"
   },
   "dependencies": {
-    "zod": "^3.22.0",
+    "zod": "^4.6.6",
     "axios": "^1.6.0",
     "dotenv": "^16.0.0"
   },

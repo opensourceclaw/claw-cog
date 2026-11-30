@@ -1,6 +1,6 @@
 {
   "id": "claw-cog",
-  "version": "6.6.1",
+  "version": "7.0.0",
   "kind": "cognition",
   "name": "Claw Cognition Module",
   "description": "GNWT-based consciousness layer for AI agents with meta-d monitoring and temporal awareness",
