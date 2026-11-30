@@ -39,5 +39,8 @@
       "cog_evaluate",
       "cog_status"
     ]
+  },
+  "reload": {
+    "turnHandover": true
   }
 }
