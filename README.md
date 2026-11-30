@@ -7,7 +7,7 @@
 *Global Workspace · C0-C1-C2 Architecture · Metacognitive Assessment*
 
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
-[![Version](https://img.shields.io/badge/Version-7.0.0-blue.svg)](https://github.com/opensourceclaw/claw-cog/releases/tag/v7.0.0)
+[![Version](https://img.shields.io/badge/Version-7.0.1-blue.svg)](https://github.com/opensourceclaw/claw-cog/releases/tag/v7.0.1)
 [![Node](https://img.shields.io/badge/Node-%3E%3D18-brightgreen.svg)](https://nodejs.org/)
 
 </div>
