@@ -27,15 +27,15 @@
   "inbox": {
     "root": "inbox",
     "directories": {
-      "inbox-code": "Development tasks (Friday → Jarvis)",
-      "inbox-test": "Testing tasks (Friday → Edith)",
-      "inbox-deploy": "Deployment tasks (Friday → Jarvis)",
-      "inbox-ops": "Operations tasks (Friday → Jarvis)",
-      "inbox-governance": "Governance tasks (Friday → Governance)",
-      "inbox-design-review": "Design review (Jarvis → Friday)",
-      "inbox-code-review": "Code review (Jarvis → Friday)",
+      "inbox-code": "Development tasks (Friday -> Jarvis)",
+      "inbox-test": "Testing / acceptance tasks (Friday -> Karen, QA)",
+      "inbox-deploy": "Deployment tasks (Friday -> Edith, Release)",
+      "inbox-ops": "Operations tasks (Friday -> Edith, Release)",
+      "inbox-governance": "Governance tasks (Friday -> Jarvis)",
+      "inbox-design-review": "Design review (Jarvis -> Friday)",
+      "inbox-code-review": "Code review (Jarvis -> Friday)",
       "inbox-internal-verify": "Internal verification",
-      "inbox-results": "Task results (Jarvis/Edith → Friday)"
+      "inbox-results": "Task results (Jarvis/Karen/Edith -> Friday)"
     }
   },
   "protocol": {
