@@ -5,15 +5,23 @@
   "agents": {
     "A": {
       "name": "Friday",
-      "role": "Project/Product management, Release"
+      "role": "Product management, Code review (DevAgent)"
     },
     "B": {
       "name": "Jarvis",
-      "role": "Implementation, Unit/Integration tests"
+      "role": "Implementation, Unit/Integration tests (ProductAgent)"
     },
     "C": {
+      "name": "Karen",
+      "role": "QA, Independent QC, System tests, Acceptance (TestAgent)"
+    },
+    "D": {
       "name": "Edith",
-      "role": "Independent QC, System tests"
+      "role": "Release, Deploy, Operate (ReleaseAgent)"
+    },
+    "Owner": {
+      "name": "Peter",
+      "role": "Product owner, Final decision (constitutional power)"
     }
   },
   "inbox": {
@@ -39,7 +47,13 @@
     "interval": 30000
   },
   "pipeline": {
-    "stages": ["PLAN", "CODE", "BUILD", "TEST", "RELEASE"],
+    "stages": [
+      "PLAN",
+      "CODE",
+      "BUILD",
+      "TEST",
+      "RELEASE"
+    ],
     "currentStage": "PLAN"
   }
 }
