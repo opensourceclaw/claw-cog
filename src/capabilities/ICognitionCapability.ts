@@ -16,7 +16,12 @@ export interface AssessmentResult {
 
 export interface MetaDReport {
   metaDPrime: number;
+  /** Calibration events with an EXTERNAL correctness judgement — what meta-d' is computed from. */
   sampleSize: number;
+  /** Entries actually present in the rolling window (meta-d' caps it at 100). */
+  windowSize: number;
+  /** Self-assessment calls (decide/assess). Counted for liveness; never fed to meta-d'. */
+  selfAssessCount: number;
   confidence: number;
   warning?: string;
 }
