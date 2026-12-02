@@ -22,24 +22,67 @@ export class MetaDPrime {
     return { dPrime: Math.round(dPrime * 100) / 100, criterion: Math.round(criterion * 100) / 100 };
   }
 
+  /**
+   * Inverse of the standard normal CDF (Peter Acklam's rational approximation,
+   * |error| < 1.15e-9 over (0, 1)).
+   *
+   * The previous implementation was wrong in three independent ways — the sign
+   * of both tails was flipped, the tail magnitude was off, and the branch
+   * boundary at |p - 0.5| = 0.425 collapsed the central region. Every meta-d'
+   * value derived from it was therefore meaningless. Reference values are
+   * pinned by tests/meta-d-norminv.test.ts.
+   */
   private normInv(p: number): number {
-    const a1 = -39.6968302866538, a2 = 220.9460984245205, a3 = -275.9285104469687;
-    const a4 = 138.357751867269, a5 = -30.6647980661472, a6 = 2.5066282774592;
-    const b1 = -54.4760987982241, b2 = 161.5858368580409, b3 = -155.6989798598866;
-    const b4 = 66.8013118877197, b5 = -13.2806815528857;
-    const c1 = -7.78489400243029e-3, c2 = -0.322396458041136;
-    const c3 = -2.40075827716184, d1 = -7.78469570904146e-3, d2 = -0.32246712907004;
-    const d3 = -2.445134137143;
-    const q = p - 0.5;
-    let r: number;
-    if (Math.abs(q) <= 0.425) {
-      r = 0.180625 - q * q;
-      return q * (((((a6 * r + a5) * r + a4) * r + a3) * r + a2) * r + a1) / (((((b5 * r + b4) * r + b3) * r + b2) * r + b1) * r + 1);
+    if (!(p > 0 && p < 1)) {
+      // Outside the open unit interval the quantile is unbounded.
+      return p <= 0 ? -Infinity : Infinity;
     }
-    r = p < 0.5 ? p : 1 - p;
-    r = Math.sqrt(-Math.log(r));
-    const val = ((((c3 * r + c2) * r + c1) * r) / ((d3 * r + d2) * r + d1));
-    return q > 0 ? -val : val;
+
+    const a = [
+      -3.969683028665376e1, 2.209460984245205e2, -2.759285104469687e2,
+      1.38357751867269e2, -3.066479806614716e1, 2.506628277459239,
+    ];
+    const b = [
+      -5.447609879822406e1, 1.615858368580409e2, -1.556989798598866e2,
+      6.680131188771972e1, -1.328068155288572e1,
+    ];
+    const c = [
+      -7.784894002430293e-3, -3.223964580411365e-1, -2.400758277161838,
+      -2.549732539343734, 4.374664141464968, 2.938163982698783,
+    ];
+    const d = [
+      7.784695709041462e-3, 3.224671290700398e-1, 2.445134137142996,
+      3.754408661907416,
+    ];
+
+    const pLow = 0.02425;
+    const pHigh = 1 - pLow;
+    let q: number;
+    let r: number;
+
+    if (p < pLow) {
+      // Lower tail
+      q = Math.sqrt(-2 * Math.log(p));
+      return (
+        (((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) /
+        ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1)
+      );
+    }
+    if (p <= pHigh) {
+      // Central region
+      q = p - 0.5;
+      r = q * q;
+      return (
+        ((((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5]) * q) /
+        (((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1)
+      );
+    }
+    // Upper tail
+    q = Math.sqrt(-2 * Math.log(1 - p));
+    return -(
+      (((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) /
+      ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1)
+    );
   }
 }
 

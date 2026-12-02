@@ -4,6 +4,30 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
+## [7.0.2] - 2026-12-02
+
+### Fixed
+
+- **`normInv` returned wrong standard-normal quantiles, invalidating every meta-d' number.** All three branches were faulty: both tails had a flipped sign, the tail magnitude was off, and the central branch boundary was wrong.
+
+  Measured before the fix:
+
+  | p | shipped | correct |
+  |---|---|---|
+  | 0.01 | +2.109 | -2.326 |
+  | 0.05 | +1.702 | -1.645 |
+  | 0.25 | -1.258 | -0.674 |
+  | 0.75 | +1.258 | +0.674 |
+  | 0.99 | -2.109 | +2.326 |
+
+  Consequence: `dPrime = zHit - zFA` was sign-inverted whenever the hit rate was below the false-alarm rate and numerically off everywhere else, so `metaDPrime` could not be interpreted. A well-calibrated rater scored **-4.22** and now scores **+4.65**.
+
+  Replaced with Peter Acklam's rational approximation (|error| < 1.15e-9), with the tail branches returning the correct sign.
+
+### Tests
+
+- `tests/meta-d-norminv.test.ts` (23): standard normal quantiles at 15 points asserted against tabulated values, antisymmetry, monotonicity, and `dPrime` sign/magnitude for chance-level, good, and inverted detection, plus a non-negative meta-d' for a perfectly separated rater. 18 of the 23 fail against the previous implementation.
+
 ## [7.0.1] - 2026-11-30
 
 ### Added
