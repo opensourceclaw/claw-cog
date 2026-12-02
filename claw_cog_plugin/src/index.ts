@@ -73,6 +73,43 @@ export function registerTools(api: { registerTool(tool: Record<string, unknown>)
       return toToolResult(await getCapability().getMetaD());
     },
   });
+
+  api.registerTool({
+    name: "cog_calibrate",
+    description:
+      "Record an externally judged calibration sample (confidence + whether the answer was actually correct). " +
+      "This is the only entry point that feeds meta-d': decide/assess self-assessments are counted separately " +
+      "and never reach it, because using the subject's own verdict as ground truth degenerates meta-d'.",
+    parameters: Type.Object({
+      confidence: Type.Number({
+        description: "Confidence the agent had in the answer, 0..1",
+        minimum: 0,
+        maximum: 1,
+      }),
+      wasCorrect: Type.Boolean({
+        description: "Whether the answer was actually correct, as judged OUTSIDE the model",
+      }),
+    }),
+    async execute(_id: string, params: { confidence: number; wasCorrect: boolean }) {
+      if (!Number.isFinite(params.confidence) || params.confidence < 0 || params.confidence > 1) {
+        return toToolResult({
+          error: "confidence must be a number in [0, 1]",
+          received: params.confidence,
+        });
+      }
+      // A calibration sample is only meaningful when an OUTSIDE party supplied
+      // the correctness verdict; anything else (missing, "yes", 1, null) would
+      // silently poison the meta-d' correctness axis.
+      if (typeof params.wasCorrect !== "boolean") {
+        return toToolResult({
+          error: "wasCorrect must be a boolean judged outside the model",
+          received: params.wasCorrect,
+        });
+      }
+      await getCapability().calibrate(params.confidence, params.wasCorrect);
+      return toToolResult({ recorded: true, ...(await getCapability().getMetaD()) });
+    },
+  });
 }
 
 export default definePluginEntry({

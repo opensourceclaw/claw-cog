@@ -40,9 +40,11 @@ describe("claw-cog tool registration", () => {
     tools = collected.tools;
   });
 
-  it("registers exactly 3 tools", () => {
+  it("registers the four public tools", () => {
+    // v7.1.0 adds cog_calibrate — the only entry point that feeds meta-d'.
     expect([...tools.keys()].sort()).toEqual([
       "cog_analyze",
+      "cog_calibrate",
       "cog_evaluate",
       "cog_status",
     ]);
@@ -77,6 +79,7 @@ describe("claw-cog tool registration", () => {
       ["cog_analyze", { input: "contract check" }],
       ["cog_evaluate", { output: "contract check output" }],
       ["cog_status", {}],
+      ["cog_calibrate", { confidence: 0.7, wasCorrect: true }],
     ];
     for (const [name, params] of calls) {
       const tool = tools.get(name)!;
@@ -96,7 +99,7 @@ describe("claw-cog tool registration guards", () => {
     __resetForTests();
     const { api, tools } = collectApi();
     registerTools(api);
-    expect(tools.size).toBe(3);
+    expect(tools.size).toBe(4);
     __resetForTests();
     expect(registerTools(collectApi().api)).toBeUndefined();
   });
