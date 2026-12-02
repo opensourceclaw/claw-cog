@@ -97,6 +97,15 @@ export function registerTools(api: { registerTool(tool: Record<string, unknown>)
           received: params.confidence,
         });
       }
+      // A calibration sample is only meaningful when an OUTSIDE party supplied
+      // the correctness verdict; anything else (missing, "yes", 1, null) would
+      // silently poison the meta-d' correctness axis.
+      if (typeof params.wasCorrect !== "boolean") {
+        return toToolResult({
+          error: "wasCorrect must be a boolean judged outside the model",
+          received: params.wasCorrect,
+        });
+      }
       await getCapability().calibrate(params.confidence, params.wasCorrect);
       return toToolResult({ recorded: true, ...(await getCapability().getMetaD()) });
     },

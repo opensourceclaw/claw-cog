@@ -36,6 +36,7 @@
   "contracts": {
     "tools": [
       "cog_analyze",
+      "cog_calibrate",
       "cog_evaluate",
       "cog_status"
     ]

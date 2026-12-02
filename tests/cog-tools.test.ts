@@ -83,6 +83,41 @@ describe("claw-cog tool surface", () => {
     expect(status.sampleSize).toBe(0);
   });
 
+  // B2 (round 2): a non-boolean or missing wasCorrect must not be recorded.
+  it.each([
+    ["string", "yes"],
+    ["number", 1],
+    ["null", null],
+    ["undefined", undefined],
+  ])("cog_calibrate rejects wasCorrect given as %s", async (_label, value) => {
+    const calibrate = tools.get("cog_calibrate")!;
+    const result = payloadOf(
+      await calibrate.execute("id", { confidence: 0.7, wasCorrect: value as never }),
+    );
+    expect(result.error).toBeTruthy();
+    expect(result.recorded).toBeUndefined();
+    const status = payloadOf(await tools.get("cog_status")!.execute("id", {}));
+    expect(status.sampleSize).toBe(0);
+    expect(status.windowSize).toBe(0);
+  });
+
+  it("cog_calibrate rejects a missing wasCorrect field entirely", async () => {
+    const calibrate = tools.get("cog_calibrate")!;
+    const result = payloadOf(await calibrate.execute("id", { confidence: 0.7 }));
+    expect(result.error).toBeTruthy();
+    const status = payloadOf(await tools.get("cog_status")!.execute("id", {}));
+    expect(status.sampleSize).toBe(0);
+  });
+
+  it("cog_calibrate accepts both boolean values", async () => {
+    const calibrate = tools.get("cog_calibrate")!;
+    const t = payloadOf(await calibrate.execute("a", { confidence: 0.9, wasCorrect: true }));
+    const f = payloadOf(await calibrate.execute("b", { confidence: 0.3, wasCorrect: false }));
+    expect(t.recorded).toBe(true);
+    expect(f.recorded).toBe(true);
+    expect(f.sampleSize).toBe(2);
+  });
+
   it("cog_evaluate does not create meta-d' samples", async () => {
     const evaluate = tools.get("cog_evaluate")!;
     await evaluate.execute("id", { output: "a long enough output string here" });
@@ -108,5 +143,27 @@ describe("claw-cog tool surface", () => {
 
   it("toToolResult serialises undefined payloads", () => {
     expect(payloadOf(toToolResult(undefined))).toEqual({});
+  });
+});
+
+describe("plugin manifest matches registered tools", () => {
+  beforeEach(() => __resetForTests());
+
+  // B1 (round 2): the manifest's contracts.tools silently lagged the real
+  // registration when cog_calibrate was added. Keep them in lockstep.
+  it("openclaw.plugin.json contracts.tools equals the registered tool set", () => {
+    const manifest = JSON.parse(
+      fs.readFileSync(path.join(__dirname, "..", "openclaw.plugin.json"), "utf8"),
+    ) as { contracts?: { tools?: string[] } };
+
+    const registered = new Set<string>();
+    registerTools({
+      registerTool(tool: RegisteredTool) {
+        registered.add(tool.name);
+      },
+    } as never);
+
+    expect(manifest.contracts?.tools).toBeDefined();
+    expect([...manifest.contracts!.tools!].sort()).toEqual([...registered].sort());
   });
 });

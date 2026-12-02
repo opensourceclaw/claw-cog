@@ -75,6 +75,20 @@ describe("calibration samples", () => {
     expect(report.windowSize).toBeLessThanOrEqual(report.sampleSize);
   });
 
+  // B3 (round 2): pin the semantics explicitly — once the window is full, the
+  // samples meta-d' consumed are windowSize, not sampleSize.
+  it("windowSize is exactly the history length meta-d' consumed", async () => {
+    const adapter = new CognitionCapabilityAdapter();
+    for (let i = 0; i < 130; i++) {
+      await adapter.calibrate(0.6, i % 2 === 0);
+    }
+    const report = await adapter.getMetaD();
+    expect(report.windowSize).toBe(adapter.getConfidenceHistory().length);
+    expect(adapter.getConfidenceHistory().length).toBe(100);
+    expect(report.sampleSize).toBe(130);
+    expect(report.windowSize).not.toBe(report.sampleSize);
+  });
+
   it("never reports a confidence outside [0, 1]", async () => {
     const adapter = new CognitionCapabilityAdapter();
     await adapter.calibrate(0.9, true);
