@@ -10,7 +10,10 @@ import type { ICognitionCapability, DecisionResult, AssessmentResult, MetaDRepor
 
 export class CognitionCapabilityAdapter implements ICognitionCapability {
   private agent = new ConsciousAgent();
+  /** Calibration events backed by an EXTERNAL correctness judgement. */
   private calibrationCount = 0;
+  /** Self-assessment events (decide/assess). Never fed to meta-d'. */
+  private selfAssessmentCount = 0;
 
   // v6.2.0 — Visualization
   private snapshot: StateSnapshot;
@@ -30,6 +33,10 @@ export class CognitionCapabilityAdapter implements ICognitionCapability {
 
   async decide(input: string): Promise<DecisionResult> {
     const result = this.agent.process(input);
+    // Self-assessment: counted for liveness only. It must NOT reach
+    // recordFeedback: its `correctness` would be our own guess, and feeding
+    // the subject's own verdict back as ground truth degenerates meta-d'.
+    this.selfAssessmentCount++;
     return {
       decision: input,
       confidence: result.c2?.metacognitiveConfidence ?? 0.5,
@@ -40,6 +47,7 @@ export class CognitionCapabilityAdapter implements ICognitionCapability {
   async assess(output: unknown): Promise<AssessmentResult> {
     const str = String(output);
     const score = str.length > 10 ? 0.8 : 0.5;
+    this.selfAssessmentCount++;
     return {
       quality: score > 0.7 ? "high" : "medium",
       score,
@@ -47,11 +55,23 @@ export class CognitionCapabilityAdapter implements ICognitionCapability {
     };
   }
 
+  /** Rolling window currently backing meta-d' (read-only copy). */
+  getConfidenceHistory(): number[] {
+    return this.agent.getConfidenceHistory();
+  }
+
+  /** Correctness window currently backing meta-d' (read-only copy). */
+  getCorrectnessHistory(): boolean[] {
+    return this.agent.getCorrectnessHistory();
+  }
+
   async getMetaD(): Promise<MetaDReport> {
     const metrics = this.agent.getMetaDReport();
     return {
       metaDPrime: metrics.metaDPrime,
       sampleSize: this.calibrationCount,
+      windowSize: this.agent.getConfidenceHistory().length,
+      selfAssessCount: this.selfAssessmentCount,
       confidence: metrics.calibrationScore ?? 0,
       warning: undefined,
     };

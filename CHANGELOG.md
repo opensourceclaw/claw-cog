@@ -4,6 +4,20 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
+## [7.1.0] - 2026-12-02
+
+### Added
+
+- **`cog_calibrate` tool** — the only entry point that feeds meta-d'. It records `{ confidence, wasCorrect }` where the correctness verdict comes from **outside** the model (a human 👍/👎, a test result, a CI outcome). Without it there is no way to produce a calibration sample, which is why `sampleSize` stayed at 0.
+- **`cog_status` now reports three counters** instead of one ambiguous `sampleSize`:
+  - `sampleSize` — calibration events backed by an external verdict (what meta-d' is computed from)
+  - `windowSize` — entries actually in the rolling window (capped at 100)
+  - `selfAssessCount` — `decide`/`assess` calls, counted for liveness only
+
+### Changed
+
+- **`decide()` / `assess()` no longer feed meta-d'.** Self-assessments previously would have had to carry a `wasCorrect` flag that only the model itself could supply; using the subject's own verdict as ground truth degenerates meta-d' (no false alarms are ever produced). They are still counted, via `selfAssessCount`, so the components' liveness remains observable.
+
 ## [7.0.2] - 2026-12-02
 
 ### Fixed
