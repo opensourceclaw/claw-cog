@@ -61,6 +61,17 @@ describe("normInv (standard normal quantile)", () => {
       prev = z;
     }
   });
+
+  it("propagates NaN instead of returning a bogus Infinity", () => {
+    expect(normInv(NaN)).toBeNaN();
+  });
+
+  it("returns signed infinities only outside the open unit interval", () => {
+    expect(normInv(0)).toBe(-Infinity);
+    expect(normInv(1)).toBe(Infinity);
+    expect(normInv(-0.5)).toBe(-Infinity);
+    expect(normInv(1.5)).toBe(Infinity);
+  });
 });
 
 describe("dPrime from known SDT inputs", () => {

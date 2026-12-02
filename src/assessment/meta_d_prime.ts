@@ -33,6 +33,7 @@ export class MetaDPrime {
    * pinned by tests/meta-d-norminv.test.ts.
    */
   private normInv(p: number): number {
+    if (Number.isNaN(p)) return NaN;
     if (!(p > 0 && p < 1)) {
       // Outside the open unit interval the quantile is unbounded.
       return p <= 0 ? -Infinity : Infinity;
