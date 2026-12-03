@@ -9,7 +9,7 @@ jobs:
     name: Pre-Release Verification
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       
       - name: Get version info
         id: version
@@ -47,7 +47,7 @@ jobs:
     runs-on: ubuntu-latest
     if: github.event.release.prerelease == false
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Create issue
         run: |
           TAG=${GITHUB_REF#refs/tags/}
