@@ -40,8 +40,8 @@
   },
   "homepage": "https://github.com/opensourceclaw/claw-cog#readme",
   "overrides": {
-    "vite": "8.4.2",
-    "hono": "4.13.26",
+    "vite": "8.4.4",
+    "hono": "4.13.28",
     "semver": "7.8.6",
     "protobufjs": "7.6.6",
     "tar": "8.0.2",
