@@ -135,7 +135,7 @@ npm run build
 
 ### As OpenClaw Plugin
 
-**The plugin entry (`openclaw.plugin.json` → `./claw_cog_plugin/index.ts`) points at the built plugin wrapper — run the root build first. A bare git clone without a build cannot be loaded.**
+**The plugin entry (`openclaw.plugin.json` → `./openclaw_plugin/index.ts`) points at the built plugin wrapper — run the root build first. A bare git clone without a build cannot be loaded.**
 
 `activation.onStartup: true` makes the plugin load at gateway startup; the three cognition tools in `contracts.tools` register automatically.
 

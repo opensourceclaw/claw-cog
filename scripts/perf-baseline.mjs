@@ -3,7 +3,7 @@
  * claw-cog v6.5.0 — Performance Baseline
  *
  * Paths:
- *   1. Plugin cold load  — require(claw_cog_plugin/dist/index.js) + register (10 subprocess samples)
+ *   1. Plugin cold load  — require(openclaw_plugin/dist/index.js) + register (10 subprocess samples)
  *   2. Tool calls        — claw_cog_status (500) + claw_cog_analyze (300 in-process samples)
  *
  * Usage: node scripts/perf-baseline.mjs
@@ -19,7 +19,7 @@ import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
-const PLUGIN_JS = path.join(ROOT, "claw_cog_plugin", "dist", "index.js");
+const PLUGIN_JS = path.join(ROOT, "openclaw_plugin", "dist", "index.js");
 
 function stats(samples) {
   const sorted = [...samples].sort((a, b) => a - b);

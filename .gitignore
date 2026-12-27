@@ -16,4 +16,4 @@ inbox/inbox-results/-ack.md
 coverage/
 
 # claw-mem index cache (generated, never committed)
-claw_cog_plugin/.claw-mem-index/
+openclaw_plugin/.claw-mem-index/
