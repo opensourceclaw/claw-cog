@@ -18,7 +18,7 @@
   "devDependencies": {
     "@types/node": "^20.0.0",
     "typescript": "^5.0.0",
-    "openclaw": "2026.9.2"
+    "openclaw": "2026.12.21"
   },
   "keywords": [
     "openclaw",
