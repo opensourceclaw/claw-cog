@@ -5,7 +5,7 @@
   "main": "dist/index.js",
   "openclaw": {
     "extensions": [
-      "./claw_cog_plugin/dist/index.js"
+      "./openclaw_plugin/dist/index.js"
     ],
     "compat": {
       "pluginApi": ">=2026.3.28"
@@ -19,13 +19,13 @@
     "claw-cog": "./dist/cli/index.js"
   },
   "scripts": {
-    "build": "tsc && npm --prefix claw_cog_plugin run build",
+    "build": "tsc && npm --prefix openclaw_plugin run build",
     "test": "vitest run",
     "lint": "eslint src --ext .ts",
     "lint:fix": "eslint src --ext .ts --fix",
     "format": "prettier --write \"src/**/*.ts\"",
     "format:check": "prettier --check \"src/**/*.ts\"",
-    "postinstall": "npm --prefix claw_cog_plugin install --no-audit --no-fund"
+    "postinstall": "npm --prefix openclaw_plugin install --no-audit --no-fund"
   },
   "dependencies": {
     "zod": "^4.6.6",

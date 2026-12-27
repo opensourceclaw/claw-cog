@@ -14,13 +14,13 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: "22"
-      # claw_cog_plugin/src/bridge.ts imports ../../dist (gitignored); build root first
+      # openclaw_plugin/src/bridge.ts imports ../../dist (gitignored); build root first
       - run: npm ci
       - run: npm run build
       # Root suite (includes tests/meta-d-norminv.test.ts); the plugin job
-      # below only runs claw_cog_plugin's own tests.
+      # below only runs openclaw_plugin's own tests.
       - run: npx vitest run
-      - working-directory: claw_cog_plugin
+      - working-directory: openclaw_plugin
         run: |
           npm ci
           npm run build

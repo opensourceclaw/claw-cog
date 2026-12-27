@@ -2,7 +2,7 @@
  * claw-cog — openclaw tool registration tests (v1-TOOLS, modern registerTools interface)
  */
 import { describe, it, expect, beforeEach } from "vitest";
-import { registerTools, __resetForTests } from "../claw_cog_plugin/src/index";
+import { registerTools, __resetForTests } from "../openclaw_plugin/src/index";
 
 interface RegisteredTool {
   name: string;

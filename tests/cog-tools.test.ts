@@ -12,7 +12,7 @@ import path from "node:path";
 
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
-import { __resetForTests, registerTools, toToolResult } from "../claw_cog_plugin/src/index";
+import { __resetForTests, registerTools, toToolResult } from "../openclaw_plugin/src/index";
 
 interface RegisteredTool {
   name: string;
