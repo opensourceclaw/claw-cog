@@ -134,28 +134,38 @@ export default definePluginEntry({
       },
     });
 
-    // ── Session Start Hook: inject consciousness context ──────────────────────
-    api.on("before_agent_start", async (_event: any, _ctx: any) => {
-      try {
-        const state = await bridge.getConsciousnessStatus();
-        const inject = await bridge.injectConsciousness();
-        const report = await bridge.getMetaDReport();
+    // ── Prompt Build Hook: inject consciousness context once per session ──────
+    // before_prompt_build runs on every prompt build, so dedupe by
+    // sessionKey (fallback sessionId) to preserve session-start injection.
+    const injectedSessions = new Set<string>();
+    api.on(
+      "before_prompt_build",
+      async (
+        _event: { prompt: string; messages: unknown[] },
+        ctx: { sessionKey?: string; sessionId?: string },
+      ) => {
+        const sessionKey =
+          typeof ctx?.sessionKey === "string" && ctx.sessionKey
+            ? ctx.sessionKey
+            : typeof ctx?.sessionId === "string" && ctx.sessionId
+              ? ctx.sessionId
+              : undefined;
+        if (sessionKey && injectedSessions.has(sessionKey)) return;
+        try {
+          const state = await bridge.getConsciousnessStatus();
+          const inject = await bridge.injectConsciousness();
+          const report = await bridge.getMetaDReport();
 
-        if (inject.injected && inject.context) {
-          return {
-            inject: [
-              {
-                role: "system" as const,
-                content: inject.context,
-              },
-            ],
-          };
+          if (inject.injected && inject.context) {
+            if (sessionKey) injectedSessions.add(sessionKey);
+            return { prependSystemContext: inject.context };
+          }
+        } catch (err) {
+          api.logger?.warn?.(`[claw-cog] before_prompt_build failed: ${err}`);
         }
-      } catch (err) {
-        api.logger?.warn?.(`[claw-cog] before_agent_start failed: ${err}`);
-      }
-      return { inject: [] };
-    });
+        return;
+      },
+    );
 
     // ── Post Tool Use Hook: consciousness analysis ────────────────────────────
     api.on("agent_end", async (_event: any, ctx: any) => {
