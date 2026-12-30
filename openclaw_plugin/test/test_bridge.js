@@ -63,10 +63,11 @@ async function run() {
     if (!result.process) throw new Error("no process result");
   });
 
-  test("injectConsciousness returns injected result", async () => {
+  test("injectConsciousness stays silent for an uncalibrated bridge", async () => {
     const bridge = new TsBridge();
     const result = await bridge.injectConsciousness();
-    if (result.injected !== true) throw new Error("not injected");
+    // v7.1.1: no calibration samples yet => silent (fresh/uncalibrated env is a no-op)
+    if (result.injected !== false || result.context !== null) throw new Error("expected {injected:false, context:null} for uncalibrated bridge");
   });
 
   test("getMetaDReport returns report", async () => {
