@@ -44,7 +44,7 @@
     "typescript": "^5.0.0",
     "vitest": "^4.1.12",
     "@sinclair/typebox": "^0.34.52",
-    "openclaw": "2026.9.2"
+    "openclaw": "2026.12.24"
   },
   "peerDependencies": {
     "@earendil-works/pi-agent-core": "^0.84.2"
