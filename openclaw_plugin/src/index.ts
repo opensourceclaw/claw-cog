@@ -7,7 +7,6 @@ import { Type } from "@sinclair/typebox";
 import { definePluginEntry } from "openclaw/plugin-sdk/plugin-entry";
 import { TsBridge, type ClawCogConfig } from "./bridge";
 import { CognitionCapabilityAdapter } from "../../dist/capabilities/CognitionCapabilityAdapter.js";
-import type { ICognitionCapability } from "../../dist/capabilities/ICognitionCapability.js";
 
 /**
  * OpenClaw 2026.11.5 validates every plugin tool result as MCP content blocks:
@@ -25,8 +24,8 @@ export function toToolResult(payload: unknown): {
 }
 
 // Lazy shared capability instance, used by the tool executors.
-let capability: ICognitionCapability | null = null;
-function getCapability(): ICognitionCapability {
+let capability: CognitionCapabilityAdapter | null = null;
+function getCapability(): CognitionCapabilityAdapter {
   if (!capability) capability = new CognitionCapabilityAdapter();
   return capability;
 }
@@ -122,7 +121,9 @@ export default definePluginEntry({
     const config: ClawCogConfig = api.pluginConfig || {};
 
     // ── Bridge Service ────────────────────────────────────────────────────────
-    const bridge = new TsBridge(config);
+    // Share the capability's ConsciousAgent so cog_calibrate (tools) and the
+    // injectConsciousness hook (bridge) read one calibration history.
+    const bridge = new TsBridge(config, getCapability().getAgent());
 
     api.registerService({
       id: "claw-cog",

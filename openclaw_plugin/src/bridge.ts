@@ -38,14 +38,16 @@ export class TsBridge {
   private agent: ConsciousAgent;
   private autoInject: boolean;
 
-  constructor(config: ClawCogConfig = {}) {
+  constructor(config: ClawCogConfig = {}, sharedAgent?: ConsciousAgent) {
     this.autoInject = config.autoInject !== false;
-    this.agent = new ConsciousAgent({
-      gnwtEnabled: config.gnwtEnabled ?? true,
-      metaDEnabled: config.metaDEnabled ?? true,
-      temporalEnabled: config.temporalEnabled ?? true,
-      confidenceThreshold: config.confidenceThreshold ?? 0.7,
-    });
+    this.agent =
+      sharedAgent ??
+      new ConsciousAgent({
+        gnwtEnabled: config.gnwtEnabled ?? true,
+        metaDEnabled: config.metaDEnabled ?? true,
+        temporalEnabled: config.temporalEnabled ?? true,
+        confidenceThreshold: config.confidenceThreshold ?? 0.7,
+      });
   }
 
   async getConsciousnessStatus() { return this.agent.state; }
