@@ -9,7 +9,7 @@ import { StatePublisher } from "../visualization/state-publisher.js";
 import type { ICognitionCapability, DecisionResult, AssessmentResult, MetaDReport } from "./ICognitionCapability.js";
 
 export class CognitionCapabilityAdapter implements ICognitionCapability {
-  private agent = new ConsciousAgent();
+  private agent: ConsciousAgent;
   /** Calibration events backed by an EXTERNAL correctness judgement. */
   private calibrationCount = 0;
   /** Self-assessment events (decide/assess). Never fed to meta-d'. */
@@ -20,10 +20,16 @@ export class CognitionCapabilityAdapter implements ICognitionCapability {
   private history: StateHistory;
   private publisher: StatePublisher;
 
-  constructor() {
+  constructor(agent?: ConsciousAgent) {
+    this.agent = agent ?? new ConsciousAgent();
     this.snapshot = new StateSnapshot(this.agent);
     this.history = new StateHistory();
     this.publisher = new StatePublisher();
+  }
+
+  /** Shared ConsciousAgent (single calibration history for tools + hooks). */
+  getAgent(): ConsciousAgent {
+    return this.agent;
   }
 
   async calibrate(confidence: number, wasCorrect: boolean): Promise<void> {
